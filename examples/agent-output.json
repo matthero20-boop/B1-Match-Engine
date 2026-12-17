@@ -1,0 +1,15 @@
+{
+  "request_id": "REQ-123",
+  "crm_opportunity_id": "OPPORTUNITY_ID",
+  "status": "matches_found",
+  "matches": [
+    {"stock_id": "B1-045", "make": "Honda", "model": "Varadero", "year": 2013, "price": 340000, "score": 88,
+     "reason": "Exact model, mid-budget, inside the year range."}
+  ],
+  "near_misses": [
+    {"stock_id": "B1-051", "make": "Honda", "model": "Varadero", "year": 2008, "price": 290000,
+     "missed_on": "year", "reason": "Two years older than min_year."}
+  ],
+  "data_issues": [],
+  "team_summary": "1 match for REQ-123: Varadero 2013 at 340k is the best fit."
+}

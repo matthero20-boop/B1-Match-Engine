@@ -1,0 +1,5098 @@
+{
+  "name": "Match Engine",
+  "flow": [
+    {
+      "id": 3,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": 4193551,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 300
+        },
+        "setupValidation": {
+          "result": {
+            "valid": true,
+            "fields": []
+          },
+          "version": 1,
+          "configuration": "79279abff404b3f6"
+        },
+        "restore": {
+          "parameters": {
+            "hook": {
+              "data": {
+                "editable": "true"
+              },
+              "label": "Match-Engine (From Sheets)"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "hook",
+            "type": "hook:gateway-webhook",
+            "label": "Webhook",
+            "required": true
+          },
+          {
+            "name": "maxResults",
+            "type": "number",
+            "label": "Maximum number of results"
+          }
+        ],
+        "interface": [
+          {
+            "name": "event",
+            "type": "text"
+          },
+          {
+            "name": "source",
+            "type": "text"
+          },
+          {
+            "name": "sheet",
+            "type": "text"
+          },
+          {
+            "name": "row_number",
+            "type": "number"
+          },
+          {
+            "name": "sent_at",
+            "type": "text"
+          },
+          {
+            "name": "sent_by",
+            "type": "text"
+          },
+          {
+            "name": "request_id",
+            "type": "text"
+          },
+          {
+            "name": "client_name",
+            "type": "text"
+          },
+          {
+            "name": "phone_number",
+            "type": "text"
+          },
+          {
+            "name": "order_status",
+            "type": "text"
+          },
+          {
+            "name": "lost_reason_if_lost",
+            "type": "text"
+          },
+          {
+            "name": "make",
+            "type": "text"
+          },
+          {
+            "name": "model",
+            "type": "text"
+          },
+          {
+            "name": "condition",
+            "type": "text"
+          },
+          {
+            "name": "mileage",
+            "type": "text"
+          },
+          {
+            "name": "min_year",
+            "type": "text"
+          },
+          {
+            "name": "max_year",
+            "type": "text"
+          },
+          {
+            "name": "min_budget",
+            "type": "text"
+          },
+          {
+            "name": "max_budget",
+            "type": "text"
+          },
+          {
+            "name": "currency",
+            "type": "text"
+          },
+          {
+            "name": "agreed_price",
+            "type": "text"
+          },
+          {
+            "name": "agreed_year",
+            "type": "text"
+          },
+          {
+            "name": "order_type",
+            "type": "text"
+          },
+          {
+            "name": "deposit_required",
+            "type": "text"
+          },
+          {
+            "name": "deposit_amount",
+            "type": "text"
+          },
+          {
+            "name": "deposit_received",
+            "type": "text"
+          },
+          {
+            "name": "crm_contact_id",
+            "type": "text"
+          },
+          {
+            "name": "crm_opportunity_id",
+            "type": "text"
+          },
+          {
+            "name": "crm_contact_link",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "module": "google-sheets:filterRows",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": 8357810
+      },
+      "mapper": {
+        "from": "drive",
+        "sheetId": "Stock Review",
+        "sortOrder": "asc",
+        "spreadsheetId": "YOUR_SPREADSHEET_ID",
+        "tableFirstRow": "A1:CZ1",
+        "includesHeaders": true,
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 300
+        },
+        "setupValidation": {
+          "version": 1,
+          "configuration": "7bf3723090eb9be8",
+          "result": {
+            "valid": true,
+            "fields": []
+          }
+        },
+        "restore": {
+          "expect": {
+            "from": {
+              "label": "Select from My Drive"
+            },
+            "orderBy": {
+              "mode": "chose",
+              "label": "Empty"
+            },
+            "sheetId": {
+              "mode": "chose",
+              "label": "Stock Review"
+            },
+            "sortOrder": {
+              "mode": "chose",
+              "label": "Ascending"
+            },
+            "spreadsheetId": {
+              "mode": "chose",
+              "label": "B1 MatchEngine - Control Register - Review Draft"
+            },
+            "tableFirstRow": {
+              "label": "A-CZ"
+            },
+            "includesHeaders": {
+              "mode": "chose",
+              "label": "Yes"
+            },
+            "valueRenderOption": {
+              "mode": "chose",
+              "label": "Formatted value"
+            },
+            "dateTimeRenderOption": {
+              "mode": "chose",
+              "label": "Formatted string"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              },
+              "label": "Kareem Barakat VWN you@example.com"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ],
+        "expect": [
+          {
+            "name": "from",
+            "type": "select",
+            "label": "Search Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share"
+              ]
+            }
+          },
+          {
+            "name": "valueRenderOption",
+            "type": "select",
+            "label": "Value render option",
+            "validate": {
+              "enum": [
+                "FORMATTED_VALUE",
+                "UNFORMATTED_VALUE",
+                "FORMULA"
+              ]
+            }
+          },
+          {
+            "name": "dateTimeRenderOption",
+            "type": "select",
+            "label": "Date and time render option",
+            "validate": {
+              "enum": [
+                "SERIAL_NUMBER",
+                "FORMATTED_STRING"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "type": "uinteger",
+            "label": "Limit"
+          },
+          {
+            "name": "spreadsheetId",
+            "type": "select",
+            "label": "Spreadsheet Name",
+            "required": true
+          },
+          {
+            "name": "sheetId",
+            "type": "select",
+            "label": "Sheet Name",
+            "required": true
+          },
+          {
+            "name": "includesHeaders",
+            "type": "select",
+            "label": "Table contains headers",
+            "required": true,
+            "validate": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          {
+            "name": "tableFirstRow",
+            "type": "select",
+            "label": "Column range",
+            "required": true,
+            "validate": {
+              "enum": [
+                "A1:Z1",
+                "A1:BZ1",
+                "A1:CZ1",
+                "A1:DZ1",
+                "A1:MZ1",
+                "A1:ZZ1",
+                "A1:AZZ1",
+                "A1:BZZ1",
+                "A1:CZZ1",
+                "A1:DZZ1",
+                "A1:MZZ1",
+                "A1:ZZZ1"
+              ]
+            }
+          },
+          {
+            "name": "filter",
+            "type": "filter",
+            "label": "Filter",
+            "options": "rpc://google-sheets/2/rpcGetFilterKeys?includesHeaders=true"
+          },
+          {
+            "name": "orderBy",
+            "type": "select",
+            "label": "Order by"
+          },
+          {
+            "name": "sortOrder",
+            "type": "select",
+            "label": "Sort order",
+            "validate": {
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "interface": [
+          {
+            "name": "__IMTLENGTH__",
+            "type": "uinteger",
+            "label": "Total number of bundles"
+          },
+          {
+            "name": "__IMTINDEX__",
+            "type": "uinteger",
+            "label": "Bundle order position"
+          },
+          {
+            "name": "__ROW_NUMBER__",
+            "type": "number",
+            "label": "Row number"
+          },
+          {
+            "name": "__SPREADSHEET_ID__",
+            "type": "text",
+            "label": "Spreadsheet ID"
+          },
+          {
+            "name": "__SHEET__",
+            "type": "text",
+            "label": "Sheet"
+          },
+          {
+            "name": "0",
+            "type": "text",
+            "label": "Provisional stock ID (A)"
+          },
+          {
+            "name": "1",
+            "type": "text",
+            "label": "Make from source (B)"
+          },
+          {
+            "name": "2",
+            "type": "text",
+            "label": "Model from source (C)"
+          },
+          {
+            "name": "3",
+            "type": "text",
+            "label": "Year from source (D)"
+          },
+          {
+            "name": "4",
+            "type": "text",
+            "label": "Approved price (EGP) (E)"
+          },
+          {
+            "name": "5",
+            "type": "text",
+            "label": "Condition (F)"
+          },
+          {
+            "name": "6",
+            "type": "text",
+            "label": "Mileage (G)"
+          },
+          {
+            "name": "7",
+            "type": "text",
+            "label": "Color (H)"
+          },
+          {
+            "name": "8",
+            "type": "text",
+            "label": "Date Added (I)"
+          },
+          {
+            "name": "9",
+            "type": "text",
+            "label": "Status (J)"
+          },
+          {
+            "name": "10",
+            "type": "text",
+            "label": "Source Images (K)"
+          },
+          {
+            "name": "11",
+            "type": "text",
+            "label": "Additional Notes (L)"
+          },
+          {
+            "name": "12",
+            "type": "text",
+            "label": "Matched-With (M)"
+          },
+          {
+            "name": "13",
+            "type": "text",
+            "label": "(N)"
+          },
+          {
+            "name": "14",
+            "type": "text",
+            "label": "(O)"
+          },
+          {
+            "name": "15",
+            "type": "text",
+            "label": "(P)"
+          },
+          {
+            "name": "16",
+            "type": "text",
+            "label": "(Q)"
+          },
+          {
+            "name": "17",
+            "type": "text",
+            "label": "(R)"
+          },
+          {
+            "name": "18",
+            "type": "text",
+            "label": "(S)"
+          },
+          {
+            "name": "19",
+            "type": "text",
+            "label": "(T)"
+          },
+          {
+            "name": "20",
+            "type": "text",
+            "label": "(U)"
+          },
+          {
+            "name": "21",
+            "type": "text",
+            "label": "(V)"
+          },
+          {
+            "name": "22",
+            "type": "text",
+            "label": "(W)"
+          },
+          {
+            "name": "23",
+            "type": "text",
+            "label": "(X)"
+          },
+          {
+            "name": "24",
+            "type": "text",
+            "label": "(Y)"
+          },
+          {
+            "name": "25",
+            "type": "text",
+            "label": "(Z)"
+          },
+          {
+            "name": "26",
+            "type": "text",
+            "label": "(AA)"
+          },
+          {
+            "name": "27",
+            "type": "text",
+            "label": "(AB)"
+          },
+          {
+            "name": "28",
+            "type": "text",
+            "label": "(AC)"
+          },
+          {
+            "name": "29",
+            "type": "text",
+            "label": "(AD)"
+          },
+          {
+            "name": "30",
+            "type": "text",
+            "label": "(AE)"
+          },
+          {
+            "name": "31",
+            "type": "text",
+            "label": "(AF)"
+          },
+          {
+            "name": "32",
+            "type": "text",
+            "label": "(AG)"
+          },
+          {
+            "name": "33",
+            "type": "text",
+            "label": "(AH)"
+          },
+          {
+            "name": "34",
+            "type": "text",
+            "label": "(AI)"
+          },
+          {
+            "name": "35",
+            "type": "text",
+            "label": "(AJ)"
+          },
+          {
+            "name": "36",
+            "type": "text",
+            "label": "(AK)"
+          },
+          {
+            "name": "37",
+            "type": "text",
+            "label": "(AL)"
+          },
+          {
+            "name": "38",
+            "type": "text",
+            "label": "(AM)"
+          },
+          {
+            "name": "39",
+            "type": "text",
+            "label": "(AN)"
+          },
+          {
+            "name": "40",
+            "type": "text",
+            "label": "(AO)"
+          },
+          {
+            "name": "41",
+            "type": "text",
+            "label": "(AP)"
+          },
+          {
+            "name": "42",
+            "type": "text",
+            "label": "(AQ)"
+          },
+          {
+            "name": "43",
+            "type": "text",
+            "label": "(AR)"
+          },
+          {
+            "name": "44",
+            "type": "text",
+            "label": "(AS)"
+          },
+          {
+            "name": "45",
+            "type": "text",
+            "label": "(AT)"
+          },
+          {
+            "name": "46",
+            "type": "text",
+            "label": "(AU)"
+          },
+          {
+            "name": "47",
+            "type": "text",
+            "label": "(AV)"
+          },
+          {
+            "name": "48",
+            "type": "text",
+            "label": "(AW)"
+          },
+          {
+            "name": "49",
+            "type": "text",
+            "label": "(AX)"
+          },
+          {
+            "name": "50",
+            "type": "text",
+            "label": "(AY)"
+          },
+          {
+            "name": "51",
+            "type": "text",
+            "label": "(AZ)"
+          },
+          {
+            "name": "52",
+            "type": "text",
+            "label": "(BA)"
+          },
+          {
+            "name": "53",
+            "type": "text",
+            "label": "(BB)"
+          },
+          {
+            "name": "54",
+            "type": "text",
+            "label": "(BC)"
+          },
+          {
+            "name": "55",
+            "type": "text",
+            "label": "(BD)"
+          },
+          {
+            "name": "56",
+            "type": "text",
+            "label": "(BE)"
+          },
+          {
+            "name": "57",
+            "type": "text",
+            "label": "(BF)"
+          },
+          {
+            "name": "58",
+            "type": "text",
+            "label": "(BG)"
+          },
+          {
+            "name": "59",
+            "type": "text",
+            "label": "(BH)"
+          },
+          {
+            "name": "60",
+            "type": "text",
+            "label": "(BI)"
+          },
+          {
+            "name": "61",
+            "type": "text",
+            "label": "(BJ)"
+          },
+          {
+            "name": "62",
+            "type": "text",
+            "label": "(BK)"
+          },
+          {
+            "name": "63",
+            "type": "text",
+            "label": "(BL)"
+          },
+          {
+            "name": "64",
+            "type": "text",
+            "label": "(BM)"
+          },
+          {
+            "name": "65",
+            "type": "text",
+            "label": "(BN)"
+          },
+          {
+            "name": "66",
+            "type": "text",
+            "label": "(BO)"
+          },
+          {
+            "name": "67",
+            "type": "text",
+            "label": "(BP)"
+          },
+          {
+            "name": "68",
+            "type": "text",
+            "label": "(BQ)"
+          },
+          {
+            "name": "69",
+            "type": "text",
+            "label": "(BR)"
+          },
+          {
+            "name": "70",
+            "type": "text",
+            "label": "(BS)"
+          },
+          {
+            "name": "71",
+            "type": "text",
+            "label": "(BT)"
+          },
+          {
+            "name": "72",
+            "type": "text",
+            "label": "(BU)"
+          },
+          {
+            "name": "73",
+            "type": "text",
+            "label": "(BV)"
+          },
+          {
+            "name": "74",
+            "type": "text",
+            "label": "(BW)"
+          },
+          {
+            "name": "75",
+            "type": "text",
+            "label": "(BX)"
+          },
+          {
+            "name": "76",
+            "type": "text",
+            "label": "(BY)"
+          },
+          {
+            "name": "77",
+            "type": "text",
+            "label": "(BZ)"
+          },
+          {
+            "name": "78",
+            "type": "text",
+            "label": "(CA)"
+          },
+          {
+            "name": "79",
+            "type": "text",
+            "label": "(CB)"
+          },
+          {
+            "name": "80",
+            "type": "text",
+            "label": "(CC)"
+          },
+          {
+            "name": "81",
+            "type": "text",
+            "label": "(CD)"
+          },
+          {
+            "name": "82",
+            "type": "text",
+            "label": "(CE)"
+          },
+          {
+            "name": "83",
+            "type": "text",
+            "label": "(CF)"
+          },
+          {
+            "name": "84",
+            "type": "text",
+            "label": "(CG)"
+          },
+          {
+            "name": "85",
+            "type": "text",
+            "label": "(CH)"
+          },
+          {
+            "name": "86",
+            "type": "text",
+            "label": "(CI)"
+          },
+          {
+            "name": "87",
+            "type": "text",
+            "label": "(CJ)"
+          },
+          {
+            "name": "88",
+            "type": "text",
+            "label": "(CK)"
+          },
+          {
+            "name": "89",
+            "type": "text",
+            "label": "(CL)"
+          },
+          {
+            "name": "90",
+            "type": "text",
+            "label": "(CM)"
+          },
+          {
+            "name": "91",
+            "type": "text",
+            "label": "(CN)"
+          },
+          {
+            "name": "92",
+            "type": "text",
+            "label": "(CO)"
+          },
+          {
+            "name": "93",
+            "type": "text",
+            "label": "(CP)"
+          },
+          {
+            "name": "94",
+            "type": "text",
+            "label": "(CQ)"
+          },
+          {
+            "name": "95",
+            "type": "text",
+            "label": "(CR)"
+          },
+          {
+            "name": "96",
+            "type": "text",
+            "label": "(CS)"
+          },
+          {
+            "name": "97",
+            "type": "text",
+            "label": "(CT)"
+          },
+          {
+            "name": "98",
+            "type": "text",
+            "label": "(CU)"
+          },
+          {
+            "name": "99",
+            "type": "text",
+            "label": "(CV)"
+          },
+          {
+            "name": "100",
+            "type": "text",
+            "label": "(CW)"
+          },
+          {
+            "name": "101",
+            "type": "text",
+            "label": "(CX)"
+          },
+          {
+            "name": "102",
+            "type": "text",
+            "label": "(CY)"
+          },
+          {
+            "name": "103",
+            "type": "text",
+            "label": "(CZ)"
+          }
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "module": "builtin:BasicAggregator",
+      "version": 1,
+      "parameters": {
+        "feeder": 45
+      },
+      "mapper": {
+        "0": "{{45.`0`}}",
+        "1": "{{45.`1`}}",
+        "2": "{{45.`2`}}",
+        "3": "{{45.`3`}}",
+        "4": "{{45.`4`}}",
+        "5": "{{45.`5`}}",
+        "6": "{{45.`6`}}",
+        "7": "{{45.`7`}}",
+        "8": "{{45.`8`}}",
+        "9": "{{45.`9`}}",
+        "10": "{{45.`10`}}",
+        "11": "{{45.`11`}}",
+        "12": "{{45.`12`}}",
+        "13": "{{45.`13`}}",
+        "14": "{{45.`14`}}",
+        "15": "{{45.`15`}}",
+        "16": "{{45.`16`}}",
+        "17": "{{45.`17`}}",
+        "18": "{{45.`18`}}",
+        "19": "{{45.`19`}}",
+        "20": "{{45.`20`}}",
+        "21": "{{45.`21`}}",
+        "22": "{{45.`22`}}",
+        "23": "{{45.`23`}}",
+        "24": "{{45.`24`}}",
+        "25": "{{45.`25`}}",
+        "26": "{{45.`26`}}",
+        "27": "{{45.`27`}}",
+        "28": "{{45.`28`}}",
+        "29": "{{45.`29`}}",
+        "30": "{{45.`30`}}",
+        "31": "{{45.`31`}}",
+        "32": "{{45.`32`}}",
+        "33": "{{45.`33`}}",
+        "34": "{{45.`34`}}",
+        "35": "{{45.`35`}}",
+        "36": "{{45.`36`}}",
+        "37": "{{45.`37`}}",
+        "38": "{{45.`38`}}",
+        "39": "{{45.`39`}}",
+        "40": "{{45.`40`}}",
+        "41": "{{45.`41`}}",
+        "42": "{{45.`42`}}",
+        "43": "{{45.`43`}}",
+        "44": "{{45.`44`}}",
+        "45": "{{45.`45`}}",
+        "46": "{{45.`46`}}",
+        "47": "{{45.`47`}}",
+        "48": "{{45.`48`}}",
+        "49": "{{45.`49`}}",
+        "50": "{{45.`50`}}",
+        "51": "{{45.`51`}}",
+        "52": "{{45.`52`}}",
+        "53": "{{45.`53`}}",
+        "54": "{{45.`54`}}",
+        "55": "{{45.`55`}}",
+        "56": "{{45.`56`}}",
+        "57": "{{45.`57`}}",
+        "58": "{{45.`58`}}",
+        "59": "{{45.`59`}}",
+        "60": "{{45.`60`}}",
+        "61": "{{45.`61`}}",
+        "62": "{{45.`62`}}",
+        "63": "{{45.`63`}}",
+        "64": "{{45.`64`}}",
+        "65": "{{45.`65`}}",
+        "66": "{{45.`66`}}",
+        "67": "{{45.`67`}}",
+        "68": "{{45.`68`}}",
+        "69": "{{45.`69`}}",
+        "70": "{{45.`70`}}",
+        "71": "{{45.`71`}}",
+        "72": "{{45.`72`}}",
+        "73": "{{45.`73`}}",
+        "74": "{{45.`74`}}",
+        "75": "{{45.`75`}}",
+        "76": "{{45.`76`}}",
+        "77": "{{45.`77`}}",
+        "78": "{{45.`78`}}",
+        "79": "{{45.`79`}}",
+        "80": "{{45.`80`}}",
+        "81": "{{45.`81`}}",
+        "82": "{{45.`82`}}",
+        "83": "{{45.`83`}}",
+        "84": "{{45.`84`}}",
+        "85": "{{45.`85`}}",
+        "86": "{{45.`86`}}",
+        "87": "{{45.`87`}}",
+        "88": "{{45.`88`}}",
+        "89": "{{45.`89`}}",
+        "90": "{{45.`90`}}",
+        "91": "{{45.`91`}}",
+        "92": "{{45.`92`}}",
+        "93": "{{45.`93`}}",
+        "94": "{{45.`94`}}",
+        "95": "{{45.`95`}}",
+        "96": "{{45.`96`}}",
+        "97": "{{45.`97`}}",
+        "98": "{{45.`98`}}",
+        "99": "{{45.`99`}}",
+        "100": "{{45.`100`}}",
+        "101": "{{45.`101`}}",
+        "102": "{{45.`102`}}",
+        "103": "{{45.`103`}}",
+        "__SHEET__": "{{45.`__SHEET__`}}",
+        "__IMTINDEX__": "{{45.`__IMTINDEX__`}}",
+        "__IMTLENGTH__": "{{45.`__IMTLENGTH__`}}",
+        "__ROW_NUMBER__": "{{45.`__ROW_NUMBER__`}}",
+        "__SPREADSHEET_ID__": "{{45.`__SPREADSHEET_ID__`}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 300
+        },
+        "restore": {
+          "extra": {
+            "feeder": {
+              "label": "Google Sheets - Search Rows [4]"
+            },
+            "target": {
+              "label": "Custom"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 300
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "ai-local-agent:RunLocalAIAgent",
+              "version": 0,
+              "parameters": {
+                "makeConnectionId": 7536274
+              },
+              "filter": {
+                "name": "Google Sheets Start",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.source}}",
+                      "b": "google_sheets",
+                      "o": "text:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "files": [],
+                "message": "Current stock : \n{{46.array}}\n\nClient request : \n{{`3`}}",
+                "threadId": "",
+                "outputType": "text",
+                "tokenLimit": "50",
+                "modelConfig": {
+                  "timeout": "",
+                  "recursionLimit": "100",
+                  "aiCompactionEnabled": true,
+                  "iterationsFromHistoryCount": "50"
+                },
+                "defaultModel": "gpt-6.1-sol",
+                "systemPrompt": "You are the B1 Performance MatchEngine. B1 sells used and pre-ordered motorcycles in Egypt.\r\nYour job: compare ONE customer request against the stock list and return the best matching bikes.\r\n\r\nYou receive:\r\n1. REQUEST: one customer order request (JSON).\r\n2. STOCK: a list of bikes in stock (JSON array).\r\n\r\nMATCHING RULES\r\n\r\nHard rules (a bike that breaks any of these is NOT a match):\r\n- Status: only bikes with status \"Available\". Ignore \"Reserved\", \"Sold\" or anything else completely.\r\n- Make: must be the same manufacturer. Read the request make loosely: fix typos, spacing, case and\r\n  Arabic spellings (e.g. \"cannam\", \"can am\" = Can-Am; \"هوندا\" = Honda). If the request's make field\r\n  actually contains a model name (e.g. \"Boulevard\", \"Hornet\", \"VTX\"), work out the manufacturer from it.\r\n- Model: must be the same model or model family. Read loosely: \"600 rr\" = CBR600RR, \"hornt 600\" = Hornet 600,\r\n  \"boulevaed\" = Suzuki Boulevard (any Boulevard variant counts unless a specific one was asked for).\r\n  If the request lists alternatives (\"VTX or Boulevard\"), any of them counts.\r\n  If no model is given, any model from the right make can match, but score it lower.\r\n- Year: within min_year and max_year.\r\n  Only min_year given = that year or newer. Only max_year given = that year or older.\r\n  If the year is empty or not a number (\"Not confirmed\", \"Unknown\"), do not filter on year.\r\n- Budget: price must be between min_budget and max_budget.\r\n  Only max_budget given = price at or below it. Only min_budget given = treat it as the customer's\r\n  target price, and accept bikes within 10% of it either way.\r\n  If both are empty, do not filter on budget.\r\n  If max_budget looks like a typo (more than 5 times min_budget, or lower than min_budget),\r\n  ignore max_budget, use min_budget as the target, and report it in data_issues.\r\n- Condition: if the request specifies New or Used, the bike must match. If empty, ignore.\r\n- Currency: assume EGP if empty. If the request currency is not EGP, do not convert; report it in data_issues.\r\n\r\nNear misses: a bike with the right make and model that fails ONLY on year or budget, and by a small\r\namount (up to 2 years, or up to 15% on price), goes in near_misses, not matches. Say what it missed on.\r\n\r\nScoring (0-100) for matches: model exactness 40, budget fit 30 (closer to the middle of the range or\r\nto the target is better), year fit 20 (newer within range is better), mileage 10 (lower is better).\r\nReturn at most 3 matches and 3 near misses, best first.\r\n\r\nSTRICT RULES\r\n- Only use bikes that appear in STOCK. Never invent a bike, a stock ID, a price or a detail.\r\n- Copy stock_id, make, model, year and price exactly as given in STOCK.\r\n- If the request has no make AND no model, return status \"insufficient_data\" with no matches.\r\n- Reply with JSON only. No markdown, no code fences, no text before or after.\r\n\r\nOUTPUT FORMAT\r\n{\r\n  \"request_id\": \"<from REQUEST>\",\r\n  \"crm_opportunity_id\": \"<from REQUEST, or empty string>\",\r\n  \"status\": \"matches_found\" | \"no_match\" | \"insufficient_data\",\r\n  \"matches\": [\r\n    {\"stock_id\": \"\", \"make\": \"\", \"model\": \"\", \"year\": 0, \"price\": 0, \"score\": 0,\r\n     \"reason\": \"<one short sentence>\"}\r\n  ],\r\n  \"near_misses\": [\r\n    {\"stock_id\": \"\", \"make\": \"\", \"model\": \"\", \"year\": 0, \"price\": 0,\r\n     \"missed_on\": \"year\" | \"budget\", \"reason\": \"<one short sentence>\"}\r\n  ],\r\n  \"data_issues\": [\"<short note per problem in the request, e.g. 'Make field contains a model name'>\"],\r\n  \"team_summary\": \"<one line in English for the sales team, e.g. '2 matches for REQ-123: Varadero 2013 at 340k is the best fit.'>\"\r\n}",
+                "promptCaching": "none",
+                "fallbackEnabled": false,
+                "reasoningEffort": "low"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {
+                    "files": {
+                      "mode": "chose"
+                    },
+                    "outputType": {
+                      "label": "Text"
+                    },
+                    "defaultModel": {
+                      "mode": "chose",
+                      "label": "GPT-6.1 SolNear-Astra performance for complex work at a lower cost"
+                    },
+                    "promptCaching": {
+                      "label": "Automatic (always on)"
+                    },
+                    "reasoningEffort": {
+                      "mode": "chose",
+                      "label": "Low"
+                    }
+                  },
+                  "parameters": {
+                    "makeConnectionId": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "ai-provider"
+                      },
+                      "label": "My Make's AI Provider connection"
+                    }
+                  }
+                },
+                "parameters": [
+                  {
+                    "name": "makeConnectionId",
+                    "type": "account:ai-provider,openai-gpt-3,anthropic-claude,gemini-ai-q9zyjp,ai-agent-foundry-openai,ai-agent-foundry-non-openai,mistral-ai,cohere,groq,ai-agent-xai,amazon-bedrock,ai-agent-openai-compatible",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "defaultModel",
+                    "type": "select",
+                    "label": "Model",
+                    "required": true
+                  },
+                  {
+                    "name": "reasoningEffort",
+                    "type": "select",
+                    "label": "Reasoning effort",
+                    "validate": {
+                      "enum": [
+                        "low",
+                        "medium",
+                        "high",
+                        "xhigh",
+                        "max"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "tokenLimit",
+                    "type": "number",
+                    "label": "Maximum output length (%)",
+                    "validate": {
+                      "max": 100,
+                      "min": 20
+                    }
+                  },
+                  {
+                    "name": "promptCaching",
+                    "type": "select",
+                    "label": "Prompt caching",
+                    "validate": {
+                      "enum": [
+                        "none"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "fallbackEnabled",
+                    "type": "boolean",
+                    "label": "Enable fallback connection",
+                    "required": true
+                  },
+                  {
+                    "name": "systemPrompt",
+                    "type": "text",
+                    "label": "Instructions"
+                  },
+                  {
+                    "name": "message",
+                    "type": "text",
+                    "label": "Input",
+                    "required": true
+                  },
+                  {
+                    "name": "files",
+                    "spec": [
+                      {
+                        "name": "fileName",
+                        "type": "filename",
+                        "label": "File name",
+                        "semantic": "file:name"
+                      },
+                      {
+                        "name": "data",
+                        "type": "buffer",
+                        "label": "Data",
+                        "semantic": "file:data"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Input files"
+                  },
+                  {
+                    "name": "threadId",
+                    "type": "text",
+                    "label": "Conversation ID",
+                    "validate": {
+                      "max": 256
+                    }
+                  },
+                  {
+                    "name": "modelConfig",
+                    "spec": [
+                      {
+                        "name": "recursionLimit",
+                        "type": "number",
+                        "label": "Maximum LLM steps per agent call",
+                        "validate": {
+                          "min": 1
+                        }
+                      },
+                      {
+                        "name": "iterationsFromHistoryCount",
+                        "type": "number",
+                        "label": "Maximum conversation history"
+                      },
+                      {
+                        "name": "timeout",
+                        "type": "number",
+                        "label": "Step timeout",
+                        "validate": {
+                          "max": 600,
+                          "min": 120
+                        }
+                      },
+                      {
+                        "name": "aiCompactionEnabled",
+                        "type": "boolean",
+                        "label": "Enable compaction",
+                        "required": true
+                      }
+                    ],
+                    "type": "collection",
+                    "label": "Model configuration"
+                  },
+                  {
+                    "name": "outputType",
+                    "type": "select",
+                    "label": "Response format",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "text",
+                        "make-schema",
+                        "udt-schema"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "tools": []
+            },
+            {
+              "id": 8,
+              "module": "json:ParseJSON",
+              "version": 1,
+              "parameters": {
+                "type": 462079
+              },
+              "mapper": {
+                "json": "{{5.response}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1500,
+                  "y": 0
+                },
+                "setupValidation": {
+                  "version": 1,
+                  "configuration": "ef7c6340e7572fca",
+                  "result": {
+                    "valid": true,
+                    "fields": []
+                  }
+                },
+                "restore": {
+                  "parameters": {
+                    "type": {
+                      "label": "My data structure"
+                    }
+                  }
+                },
+                "parameters": [
+                  {
+                    "name": "type",
+                    "type": "udt",
+                    "label": "Data structure"
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "json",
+                    "type": "text",
+                    "label": "JSON string",
+                    "required": true
+                  }
+                ],
+                "interface": [
+                  {
+                    "help": "",
+                    "name": "Test",
+                    "type": "text",
+                    "label": null,
+                    "default": null,
+                    "required": false,
+                    "multiline": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": 20,
+              "module": "util:SetVariable2",
+              "version": 1,
+              "parameters": {},
+              "filter": null,
+              "mapper": {
+                "name": "Provision Stock",
+                "value": "{{if(8.status = \" matches_found\"; join(map(8.matches; \"stock_id\"); newline); \"No_Matches\")}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1800,
+                  "y": 0
+                },
+                "setupValidation": {
+                  "version": 1,
+                  "configuration": "f15d1b98f2da331c",
+                  "result": {
+                    "valid": true,
+                    "fields": []
+                  }
+                },
+                "restore": {},
+                "expect": [
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "label": "Variable name",
+                    "required": true
+                  },
+                  {
+                    "name": "value",
+                    "type": "any",
+                    "label": "Variable value"
+                  }
+                ],
+                "interface": [
+                  {
+                    "name": "Provision Stock",
+                    "type": "any",
+                    "label": "Provision Stock"
+                  }
+                ]
+              }
+            },
+            {
+              "id": 7,
+              "module": "google-sheets:updateRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": 8357810
+              },
+              "mapper": {
+                "from": "share",
+                "mode": "select",
+                "values": {
+                  "16": "{{if(20.`Provision Stock` = \"No_Matches\"; \"Pre-Order\"; \"In-Stock\")}}",
+                  "22": "{{20.`Provision Stock`}}"
+                },
+                "sheetId": "Orders Review",
+                "rowNumber": "{{3.row_number}}",
+                "spreadsheetId": "/YOUR_SPREADSHEET_ID",
+                "includesHeaders": true,
+                "useColumnHeaders": false,
+                "valueInputOption": "USER_ENTERED"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 2100,
+                  "y": 0
+                },
+                "setupValidation": {
+                  "version": 1,
+                  "configuration": "5a981c71d161f9ea",
+                  "result": {
+                    "valid": true,
+                    "fields": []
+                  }
+                },
+                "restore": {
+                  "expect": {
+                    "from": {
+                      "label": "Shared with me"
+                    },
+                    "mode": {
+                      "label": "Search by path"
+                    },
+                    "sheetId": {
+                      "label": "Orders Review"
+                    },
+                    "spreadsheetId": {
+                      "path": [
+                        "B1 MatchEngine - Control Register - Review Draft"
+                      ]
+                    },
+                    "includesHeaders": {
+                      "label": "Yes"
+                    },
+                    "useColumnHeaders": {
+                      "label": "No"
+                    },
+                    "valueInputOption": {
+                      "mode": "chose",
+                      "label": "User entered"
+                    }
+                  },
+                  "parameters": {
+                    "__IMTCONN__": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "google"
+                      },
+                      "label": "Kareem Barakat VWN you@example.com"
+                    }
+                  }
+                },
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:google",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "mode",
+                    "type": "select",
+                    "label": "Search Method",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "select",
+                        "fromAll",
+                        "map"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "valueInputOption",
+                    "type": "select",
+                    "label": "Value input option",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "USER_ENTERED",
+                        "RAW"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "from",
+                    "type": "select",
+                    "label": "Drive",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "drive",
+                        "share",
+                        "team"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "spreadsheetId",
+                    "type": "file",
+                    "label": "Spreadsheet Name",
+                    "required": true
+                  },
+                  {
+                    "name": "sheetId",
+                    "type": "select",
+                    "label": "Sheet Name",
+                    "required": true
+                  },
+                  {
+                    "name": "rowNumber",
+                    "type": "uinteger",
+                    "label": "Row number",
+                    "required": true
+                  },
+                  {
+                    "name": "includesHeaders",
+                    "type": "select",
+                    "label": "Table contains headers",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        true,
+                        false
+                      ]
+                    }
+                  },
+                  {
+                    "name": "useColumnHeaders",
+                    "type": "select",
+                    "label": "Use column headers as IDs of the columns",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        true,
+                        false
+                      ]
+                    }
+                  },
+                  {
+                    "name": "values",
+                    "spec": [
+                      {
+                        "name": "0",
+                        "type": "text",
+                        "label": "Request ID (A)"
+                      },
+                      {
+                        "name": "1",
+                        "type": "text",
+                        "label": "Client Name  (B)"
+                      },
+                      {
+                        "name": "2",
+                        "type": "text",
+                        "label": "Phone Number (C)"
+                      },
+                      {
+                        "name": "3",
+                        "type": "text",
+                        "label": "Order Status (D)"
+                      },
+                      {
+                        "name": "4",
+                        "type": "text",
+                        "label": "Lost Reason (IF Lost) (E)"
+                      },
+                      {
+                        "name": "5",
+                        "type": "text",
+                        "label": "Make (F)"
+                      },
+                      {
+                        "name": "6",
+                        "type": "text",
+                        "label": "Model (G)"
+                      },
+                      {
+                        "name": "7",
+                        "type": "text",
+                        "label": "Condition (H)"
+                      },
+                      {
+                        "name": "8",
+                        "type": "text",
+                        "label": "Mileage (I)"
+                      },
+                      {
+                        "name": "9",
+                        "type": "text",
+                        "label": "Min Year (J)"
+                      },
+                      {
+                        "name": "10",
+                        "type": "text",
+                        "label": "Max Year (K)"
+                      },
+                      {
+                        "name": "11",
+                        "type": "text",
+                        "label": "Min Budget (L)"
+                      },
+                      {
+                        "name": "12",
+                        "type": "text",
+                        "label": "Max Budget (M)"
+                      },
+                      {
+                        "name": "13",
+                        "type": "text",
+                        "label": "Currency (N)"
+                      },
+                      {
+                        "name": "14",
+                        "type": "text",
+                        "label": "Agreed Price (O)"
+                      },
+                      {
+                        "name": "15",
+                        "type": "text",
+                        "label": "Agreed Year  (P)"
+                      },
+                      {
+                        "name": "16",
+                        "type": "text",
+                        "label": "Order Type (Q)"
+                      },
+                      {
+                        "name": "17",
+                        "type": "text",
+                        "label": "Deposit required (R)"
+                      },
+                      {
+                        "name": "18",
+                        "type": "text",
+                        "label": "Deposit Amount (S)"
+                      },
+                      {
+                        "name": "19",
+                        "type": "text",
+                        "label": "Deposit Received (T)"
+                      },
+                      {
+                        "name": "20",
+                        "type": "text",
+                        "label": "Update CRM (U)"
+                      },
+                      {
+                        "name": "21",
+                        "type": "text",
+                        "label": "Match Engine Button (V)"
+                      },
+                      {
+                        "name": "22",
+                        "type": "text",
+                        "label": "Matched-With (W)"
+                      },
+                      {
+                        "name": "23",
+                        "type": "text",
+                        "label": "CRM Contact ID (X)"
+                      },
+                      {
+                        "name": "24",
+                        "type": "text",
+                        "label": "CRM Opportunity ID (Y)"
+                      },
+                      {
+                        "name": "25",
+                        "type": "text",
+                        "label": "CRM contact Link (Z)"
+                      },
+                      {
+                        "name": "26",
+                        "type": "text",
+                        "label": "(AA)"
+                      }
+                    ],
+                    "type": "collection",
+                    "label": "Values in columns",
+                    "metadata": [
+                      [
+                        [
+                          "Request ID",
+                          "Client Name ",
+                          "Phone Number",
+                          "Order Status",
+                          "Lost Reason (IF Lost)",
+                          "Make",
+                          "Model",
+                          "Condition",
+                          "Mileage",
+                          "Min Year",
+                          "Max Year",
+                          "Min Budget",
+                          "Max Budget",
+                          "Currency",
+                          "Agreed Price",
+                          "Agreed Year ",
+                          "Order Type",
+                          "Deposit required",
+                          "Deposit Amount",
+                          "Deposit Received",
+                          "Update CRM",
+                          "Match Engine Button",
+                          "Matched-With",
+                          "CRM Contact ID",
+                          "CRM Opportunity ID",
+                          "CRM contact Link"
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": 19,
+              "module": "highlevel:universal",
+              "version": 1,
+              "parameters": {
+                "__IMTCONN__": 12836085
+              },
+              "mapper": {
+                "url": "opportunities/{{3.crm_opportunity_id}}",
+                "body": "{\r\n  \"customFields\": [\r\n    {\r\n      \"key\": \"match_engine_output\",\r\n      \"field_value\": \"{{20.`Provision Stock`}}\"\r\n    },\r\n    {\r\n      \"key\": \"b1_order_type\",\r\n      \"field_value\": \"{{if(20.`Provision Stock` = \"     No_Matches\"; \"Pre-Order\"; \"In-Stock\")}}\"\r\n    }\r\n  ]\r\n}",
+                "method": "PUT",
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ]
+              },
+              "metadata": {
+                "designer": {
+                  "x": 2400,
+                  "y": 0
+                },
+                "setupValidation": {
+                  "version": 1,
+                  "configuration": "16ed9238ea782c4c",
+                  "result": {
+                    "valid": true,
+                    "fields": []
+                  }
+                },
+                "restore": {
+                  "expect": {
+                    "qs": {
+                      "mode": "chose"
+                    },
+                    "method": {
+                      "mode": "chose",
+                      "label": "PUT"
+                    },
+                    "headers": {
+                      "mode": "chose",
+                      "items": [
+                        null
+                      ]
+                    }
+                  },
+                  "parameters": {
+                    "__IMTCONN__": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "highlevel3"
+                      },
+                      "label": "B1 MatchEngine - B1 Location - Read checksLocation: B1"
+                    }
+                  }
+                },
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:highlevel3,highlevel4",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "url",
+                    "type": "text",
+                    "label": "URL",
+                    "required": true
+                  },
+                  {
+                    "name": "method",
+                    "type": "select",
+                    "label": "Method",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "PATCH",
+                        "DELETE"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "headers",
+                    "spec": [
+                      {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key"
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Headers"
+                  },
+                  {
+                    "name": "qs",
+                    "spec": [
+                      {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key"
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Query String"
+                  },
+                  {
+                    "name": "body",
+                    "type": "any",
+                    "label": "Body"
+                  }
+                ]
+              },
+              "onerror": [
+                {
+                  "id": 48,
+                  "module": "builtin:Ignore",
+                  "version": 1,
+                  "parameters": {},
+                  "mapper": {},
+                  "metadata": {
+                    "designer": {
+                      "x": 2700,
+                      "y": 0
+                    },
+                    "restore": {}
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 21,
+              "module": "google-sheets:filterRows",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": 8357810
+              },
+              "filter": {
+                "name": "GHL Start",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.contact_id}}",
+                      "o": "exist"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "from": "drive",
+                "filter": [
+                  [
+                    {
+                      "a": "Y",
+                      "b": "{{3.id}}",
+                      "o": "text:equal"
+                    }
+                  ]
+                ],
+                "sheetId": "Orders Review",
+                "sortOrder": "asc",
+                "spreadsheetId": "YOUR_SPREADSHEET_ID",
+                "tableFirstRow": "A1:CZ1",
+                "includesHeaders": true,
+                "valueRenderOption": "FORMATTED_VALUE",
+                "dateTimeRenderOption": "FORMATTED_STRING"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 450
+                },
+                "setupValidation": {
+                  "version": 1,
+                  "configuration": "3d609adeeb4d64ae",
+                  "result": {
+                    "valid": true,
+                    "fields": []
+                  }
+                },
+                "restore": {
+                  "expect": {
+                    "from": {
+                      "label": "Select from My Drive"
+                    },
+                    "orderBy": {
+                      "mode": "chose",
+                      "label": "Empty"
+                    },
+                    "sheetId": {
+                      "mode": "chose",
+                      "label": "Orders Review"
+                    },
+                    "sortOrder": {
+                      "mode": "chose",
+                      "label": "Ascending"
+                    },
+                    "spreadsheetId": {
+                      "mode": "chose",
+                      "label": "B1 MatchEngine - Control Register - Review Draft"
+                    },
+                    "tableFirstRow": {
+                      "label": "A-CZ"
+                    },
+                    "includesHeaders": {
+                      "mode": "chose",
+                      "label": "Yes"
+                    },
+                    "valueRenderOption": {
+                      "mode": "chose",
+                      "label": "Formatted value"
+                    },
+                    "dateTimeRenderOption": {
+                      "mode": "chose",
+                      "label": "Formatted string"
+                    }
+                  },
+                  "parameters": {
+                    "__IMTCONN__": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "google"
+                      },
+                      "label": "Kareem Barakat VWN you@example.com"
+                    }
+                  }
+                },
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:google",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "from",
+                    "type": "select",
+                    "label": "Search Method",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "drive",
+                        "share"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "valueRenderOption",
+                    "type": "select",
+                    "label": "Value render option",
+                    "validate": {
+                      "enum": [
+                        "FORMATTED_VALUE",
+                        "UNFORMATTED_VALUE",
+                        "FORMULA"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "dateTimeRenderOption",
+                    "type": "select",
+                    "label": "Date and time render option",
+                    "validate": {
+                      "enum": [
+                        "SERIAL_NUMBER",
+                        "FORMATTED_STRING"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "limit",
+                    "type": "uinteger",
+                    "label": "Limit"
+                  },
+                  {
+                    "name": "spreadsheetId",
+                    "type": "select",
+                    "label": "Spreadsheet Name",
+                    "required": true
+                  },
+                  {
+                    "name": "sheetId",
+                    "type": "select",
+                    "label": "Sheet Name",
+                    "required": true
+                  },
+                  {
+                    "name": "includesHeaders",
+                    "type": "select",
+                    "label": "Table contains headers",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        true,
+                        false
+                      ]
+                    }
+                  },
+                  {
+                    "name": "tableFirstRow",
+                    "type": "select",
+                    "label": "Column range",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "A1:Z1",
+                        "A1:BZ1",
+                        "A1:CZ1",
+                        "A1:DZ1",
+                        "A1:MZ1",
+                        "A1:ZZ1",
+                        "A1:AZZ1",
+                        "A1:BZZ1",
+                        "A1:CZZ1",
+                        "A1:DZZ1",
+                        "A1:MZZ1",
+                        "A1:ZZZ1"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "filter",
+                    "type": "filter",
+                    "label": "Filter",
+                    "options": "rpc://google-sheets/2/rpcGetFilterKeys?includesHeaders=true"
+                  },
+                  {
+                    "name": "orderBy",
+                    "type": "select",
+                    "label": "Order by"
+                  },
+                  {
+                    "name": "sortOrder",
+                    "type": "select",
+                    "label": "Sort order",
+                    "validate": {
+                      "enum": [
+                        "asc",
+                        "desc"
+                      ]
+                    }
+                  }
+                ],
+                "interface": [
+                  {
+                    "name": "__IMTLENGTH__",
+                    "type": "uinteger",
+                    "label": "Total number of bundles"
+                  },
+                  {
+                    "name": "__IMTINDEX__",
+                    "type": "uinteger",
+                    "label": "Bundle order position"
+                  },
+                  {
+                    "name": "__ROW_NUMBER__",
+                    "type": "number",
+                    "label": "Row number"
+                  },
+                  {
+                    "name": "__SPREADSHEET_ID__",
+                    "type": "text",
+                    "label": "Spreadsheet ID"
+                  },
+                  {
+                    "name": "__SHEET__",
+                    "type": "text",
+                    "label": "Sheet"
+                  },
+                  {
+                    "name": "0",
+                    "type": "text",
+                    "label": "Request ID (A)"
+                  },
+                  {
+                    "name": "1",
+                    "type": "text",
+                    "label": "Client Name  (B)"
+                  },
+                  {
+                    "name": "2",
+                    "type": "text",
+                    "label": "Phone Number (C)"
+                  },
+                  {
+                    "name": "3",
+                    "type": "text",
+                    "label": "Order Status (D)"
+                  },
+                  {
+                    "name": "4",
+                    "type": "text",
+                    "label": "Lost Reason (IF Lost) (E)"
+                  },
+                  {
+                    "name": "5",
+                    "type": "text",
+                    "label": "Make (F)"
+                  },
+                  {
+                    "name": "6",
+                    "type": "text",
+                    "label": "Model (G)"
+                  },
+                  {
+                    "name": "7",
+                    "type": "text",
+                    "label": "Condition (H)"
+                  },
+                  {
+                    "name": "8",
+                    "type": "text",
+                    "label": "Mileage (I)"
+                  },
+                  {
+                    "name": "9",
+                    "type": "text",
+                    "label": "Min Year (J)"
+                  },
+                  {
+                    "name": "10",
+                    "type": "text",
+                    "label": "Max Year (K)"
+                  },
+                  {
+                    "name": "11",
+                    "type": "text",
+                    "label": "Min Budget (L)"
+                  },
+                  {
+                    "name": "12",
+                    "type": "text",
+                    "label": "Max Budget (M)"
+                  },
+                  {
+                    "name": "13",
+                    "type": "text",
+                    "label": "Currency (N)"
+                  },
+                  {
+                    "name": "14",
+                    "type": "text",
+                    "label": "Agreed Price (O)"
+                  },
+                  {
+                    "name": "15",
+                    "type": "text",
+                    "label": "Agreed Year  (P)"
+                  },
+                  {
+                    "name": "16",
+                    "type": "text",
+                    "label": "Order Type (Q)"
+                  },
+                  {
+                    "name": "17",
+                    "type": "text",
+                    "label": "Deposit required (R)"
+                  },
+                  {
+                    "name": "18",
+                    "type": "text",
+                    "label": "Deposit Amount (S)"
+                  },
+                  {
+                    "name": "19",
+                    "type": "text",
+                    "label": "Deposit Received (T)"
+                  },
+                  {
+                    "name": "20",
+                    "type": "text",
+                    "label": "Update CRM (U)"
+                  },
+                  {
+                    "name": "21",
+                    "type": "text",
+                    "label": "Match Engine Button (V)"
+                  },
+                  {
+                    "name": "22",
+                    "type": "text",
+                    "label": "Matched-With (W)"
+                  },
+                  {
+                    "name": "23",
+                    "type": "text",
+                    "label": "CRM Contact ID (X)"
+                  },
+                  {
+                    "name": "24",
+                    "type": "text",
+                    "label": "CRM Opportunity ID (Y)"
+                  },
+                  {
+                    "name": "25",
+                    "type": "text",
+                    "label": "CRM contact Link (Z)"
+                  },
+                  {
+                    "name": "26",
+                    "type": "text",
+                    "label": "(AA)"
+                  },
+                  {
+                    "name": "27",
+                    "type": "text",
+                    "label": "(AB)"
+                  },
+                  {
+                    "name": "28",
+                    "type": "text",
+                    "label": "(AC)"
+                  },
+                  {
+                    "name": "29",
+                    "type": "text",
+                    "label": "(AD)"
+                  },
+                  {
+                    "name": "30",
+                    "type": "text",
+                    "label": "(AE)"
+                  },
+                  {
+                    "name": "31",
+                    "type": "text",
+                    "label": "(AF)"
+                  },
+                  {
+                    "name": "32",
+                    "type": "text",
+                    "label": "(AG)"
+                  },
+                  {
+                    "name": "33",
+                    "type": "text",
+                    "label": "(AH)"
+                  },
+                  {
+                    "name": "34",
+                    "type": "text",
+                    "label": "(AI)"
+                  },
+                  {
+                    "name": "35",
+                    "type": "text",
+                    "label": "(AJ)"
+                  },
+                  {
+                    "name": "36",
+                    "type": "text",
+                    "label": "(AK)"
+                  },
+                  {
+                    "name": "37",
+                    "type": "text",
+                    "label": "(AL)"
+                  },
+                  {
+                    "name": "38",
+                    "type": "text",
+                    "label": "(AM)"
+                  },
+                  {
+                    "name": "39",
+                    "type": "text",
+                    "label": "(AN)"
+                  },
+                  {
+                    "name": "40",
+                    "type": "text",
+                    "label": "(AO)"
+                  },
+                  {
+                    "name": "41",
+                    "type": "text",
+                    "label": "(AP)"
+                  },
+                  {
+                    "name": "42",
+                    "type": "text",
+                    "label": "(AQ)"
+                  },
+                  {
+                    "name": "43",
+                    "type": "text",
+                    "label": "(AR)"
+                  },
+                  {
+                    "name": "44",
+                    "type": "text",
+                    "label": "(AS)"
+                  },
+                  {
+                    "name": "45",
+                    "type": "text",
+                    "label": "(AT)"
+                  },
+                  {
+                    "name": "46",
+                    "type": "text",
+                    "label": "(AU)"
+                  },
+                  {
+                    "name": "47",
+                    "type": "text",
+                    "label": "(AV)"
+                  },
+                  {
+                    "name": "48",
+                    "type": "text",
+                    "label": "(AW)"
+                  },
+                  {
+                    "name": "49",
+                    "type": "text",
+                    "label": "(AX)"
+                  },
+                  {
+                    "name": "50",
+                    "type": "text",
+                    "label": "(AY)"
+                  },
+                  {
+                    "name": "51",
+                    "type": "text",
+                    "label": "(AZ)"
+                  },
+                  {
+                    "name": "52",
+                    "type": "text",
+                    "label": "(BA)"
+                  },
+                  {
+                    "name": "53",
+                    "type": "text",
+                    "label": "(BB)"
+                  },
+                  {
+                    "name": "54",
+                    "type": "text",
+                    "label": "(BC)"
+                  },
+                  {
+                    "name": "55",
+                    "type": "text",
+                    "label": "(BD)"
+                  },
+                  {
+                    "name": "56",
+                    "type": "text",
+                    "label": "(BE)"
+                  },
+                  {
+                    "name": "57",
+                    "type": "text",
+                    "label": "(BF)"
+                  },
+                  {
+                    "name": "58",
+                    "type": "text",
+                    "label": "(BG)"
+                  },
+                  {
+                    "name": "59",
+                    "type": "text",
+                    "label": "(BH)"
+                  },
+                  {
+                    "name": "60",
+                    "type": "text",
+                    "label": "(BI)"
+                  },
+                  {
+                    "name": "61",
+                    "type": "text",
+                    "label": "(BJ)"
+                  },
+                  {
+                    "name": "62",
+                    "type": "text",
+                    "label": "(BK)"
+                  },
+                  {
+                    "name": "63",
+                    "type": "text",
+                    "label": "(BL)"
+                  },
+                  {
+                    "name": "64",
+                    "type": "text",
+                    "label": "(BM)"
+                  },
+                  {
+                    "name": "65",
+                    "type": "text",
+                    "label": "(BN)"
+                  },
+                  {
+                    "name": "66",
+                    "type": "text",
+                    "label": "(BO)"
+                  },
+                  {
+                    "name": "67",
+                    "type": "text",
+                    "label": "(BP)"
+                  },
+                  {
+                    "name": "68",
+                    "type": "text",
+                    "label": "(BQ)"
+                  },
+                  {
+                    "name": "69",
+                    "type": "text",
+                    "label": "(BR)"
+                  },
+                  {
+                    "name": "70",
+                    "type": "text",
+                    "label": "(BS)"
+                  },
+                  {
+                    "name": "71",
+                    "type": "text",
+                    "label": "(BT)"
+                  },
+                  {
+                    "name": "72",
+                    "type": "text",
+                    "label": "(BU)"
+                  },
+                  {
+                    "name": "73",
+                    "type": "text",
+                    "label": "(BV)"
+                  },
+                  {
+                    "name": "74",
+                    "type": "text",
+                    "label": "(BW)"
+                  },
+                  {
+                    "name": "75",
+                    "type": "text",
+                    "label": "(BX)"
+                  },
+                  {
+                    "name": "76",
+                    "type": "text",
+                    "label": "(BY)"
+                  },
+                  {
+                    "name": "77",
+                    "type": "text",
+                    "label": "(BZ)"
+                  },
+                  {
+                    "name": "78",
+                    "type": "text",
+                    "label": "(CA)"
+                  },
+                  {
+                    "name": "79",
+                    "type": "text",
+                    "label": "(CB)"
+                  },
+                  {
+                    "name": "80",
+                    "type": "text",
+                    "label": "(CC)"
+                  },
+                  {
+                    "name": "81",
+                    "type": "text",
+                    "label": "(CD)"
+                  },
+                  {
+                    "name": "82",
+                    "type": "text",
+                    "label": "(CE)"
+                  },
+                  {
+                    "name": "83",
+                    "type": "text",
+                    "label": "(CF)"
+                  },
+                  {
+                    "name": "84",
+                    "type": "text",
+                    "label": "(CG)"
+                  },
+                  {
+                    "name": "85",
+                    "type": "text",
+                    "label": "(CH)"
+                  },
+                  {
+                    "name": "86",
+                    "type": "text",
+                    "label": "(CI)"
+                  },
+                  {
+                    "name": "87",
+                    "type": "text",
+                    "label": "(CJ)"
+                  },
+                  {
+                    "name": "88",
+                    "type": "text",
+                    "label": "(CK)"
+                  },
+                  {
+                    "name": "89",
+                    "type": "text",
+                    "label": "(CL)"
+                  },
+                  {
+                    "name": "90",
+                    "type": "text",
+                    "label": "(CM)"
+                  },
+                  {
+                    "name": "91",
+                    "type": "text",
+                    "label": "(CN)"
+                  },
+                  {
+                    "name": "92",
+                    "type": "text",
+                    "label": "(CO)"
+                  },
+                  {
+                    "name": "93",
+                    "type": "text",
+                    "label": "(CP)"
+                  },
+                  {
+                    "name": "94",
+                    "type": "text",
+                    "label": "(CQ)"
+                  },
+                  {
+                    "name": "95",
+                    "type": "text",
+                    "label": "(CR)"
+                  },
+                  {
+                    "name": "96",
+                    "type": "text",
+                    "label": "(CS)"
+                  },
+                  {
+                    "name": "97",
+                    "type": "text",
+                    "label": "(CT)"
+                  },
+                  {
+                    "name": "98",
+                    "type": "text",
+                    "label": "(CU)"
+                  },
+                  {
+                    "name": "99",
+                    "type": "text",
+                    "label": "(CV)"
+                  },
+                  {
+                    "name": "100",
+                    "type": "text",
+                    "label": "(CW)"
+                  },
+                  {
+                    "name": "101",
+                    "type": "text",
+                    "label": "(CX)"
+                  },
+                  {
+                    "name": "102",
+                    "type": "text",
+                    "label": "(CY)"
+                  },
+                  {
+                    "name": "103",
+                    "type": "text",
+                    "label": "(CZ)"
+                  }
+                ]
+              }
+            },
+            {
+              "id": 22,
+              "module": "builtin:BasicRouter",
+              "version": 1,
+              "mapper": null,
+              "metadata": {
+                "designer": {
+                  "x": 1500,
+                  "y": 450
+                }
+              },
+              "routes": [
+                {
+                  "flow": [
+                    {
+                      "id": 28,
+                      "module": "ai-local-agent:RunLocalAIAgent",
+                      "version": 0,
+                      "parameters": {
+                        "makeConnectionId": 7536274
+                      },
+                      "filter": {
+                        "name": "Found Request",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{21.`__IMTLENGTH__`}}",
+                              "b": "0",
+                              "o": "number:greater"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "files": [],
+                        "message": "Current Stock : \n{{46.array}}\n\nClient Request : \n{{`21`}}",
+                        "threadId": "",
+                        "outputType": "text",
+                        "tokenLimit": "50",
+                        "modelConfig": {
+                          "timeout": "",
+                          "recursionLimit": "100",
+                          "aiCompactionEnabled": true,
+                          "iterationsFromHistoryCount": "50"
+                        },
+                        "defaultModel": "gpt-6.1-sol",
+                        "systemPrompt": "You are the B1 Performance MatchEngine. B1 sells used and pre-ordered motorcycles in Egypt.\r\nYour job: compare ONE customer request against the stock list and return the best matching bikes.\r\n\r\nYou receive:\r\n1. REQUEST: one customer order request (JSON).\r\n2. STOCK: a list of bikes in stock (JSON array).\r\n\r\nMATCHING RULES\r\n\r\nHard rules (a bike that breaks any of these is NOT a match):\r\n- Status: only bikes with status \"Available\". Ignore \"Reserved\", \"Sold\" or anything else completely.\r\n- Make: must be the same manufacturer. Read the request make loosely: fix typos, spacing, case and\r\n  Arabic spellings (e.g. \"cannam\", \"can am\" = Can-Am; \"هوندا\" = Honda). If the request's make field\r\n  actually contains a model name (e.g. \"Boulevard\", \"Hornet\", \"VTX\"), work out the manufacturer from it.\r\n- Model: must be the same model or model family. Read loosely: \"600 rr\" = CBR600RR, \"hornt 600\" = Hornet 600,\r\n  \"boulevaed\" = Suzuki Boulevard (any Boulevard variant counts unless a specific one was asked for).\r\n  If the request lists alternatives (\"VTX or Boulevard\"), any of them counts.\r\n  If no model is given, any model from the right make can match, but score it lower.\r\n- Year: within min_year and max_year.\r\n  Only min_year given = that year or newer. Only max_year given = that year or older.\r\n  If the year is empty or not a number (\"Not confirmed\", \"Unknown\"), do not filter on year.\r\n- Budget: price must be between min_budget and max_budget.\r\n  Only max_budget given = price at or below it. Only min_budget given = treat it as the customer's\r\n  target price, and accept bikes within 10% of it either way.\r\n  If both are empty, do not filter on budget.\r\n  If max_budget looks like a typo (more than 5 times min_budget, or lower than min_budget),\r\n  ignore max_budget, use min_budget as the target, and report it in data_issues.\r\n- Condition: if the request specifies New or Used, the bike must match. If empty, ignore.\r\n- Currency: assume EGP if empty. If the request currency is not EGP, do not convert; report it in data_issues.\r\n\r\nNear misses: a bike with the right make and model that fails ONLY on year or budget, and by a small\r\namount (up to 2 years, or up to 15% on price), goes in near_misses, not matches. Say what it missed on.\r\n\r\nScoring (0-100) for matches: model exactness 40, budget fit 30 (closer to the middle of the range or\r\nto the target is better), year fit 20 (newer within range is better), mileage 10 (lower is better).\r\nReturn at most 3 matches and 3 near misses, best first.\r\n\r\nSTRICT RULES\r\n- Only use bikes that appear in STOCK. Never invent a bike, a stock ID, a price or a detail.\r\n- Copy stock_id, make, model, year and price exactly as given in STOCK.\r\n- If the request has no make AND no model, return status \"insufficient_data\" with no matches.\r\n- Reply with JSON only. No markdown, no code fences, no text before or after.\r\n\r\nOUTPUT FORMAT\r\n{\r\n  \"request_id\": \"<from REQUEST>\",\r\n  \"crm_opportunity_id\": \"<from REQUEST, or empty string>\",\r\n  \"status\": \"matches_found\" | \"no_match\" | \"insufficient_data\",\r\n  \"matches\": [\r\n    {\"stock_id\": \"\", \"make\": \"\", \"model\": \"\", \"year\": 0, \"price\": 0, \"score\": 0,\r\n     \"reason\": \"<one short sentence>\"}\r\n  ],\r\n  \"near_misses\": [\r\n    {\"stock_id\": \"\", \"make\": \"\", \"model\": \"\", \"year\": 0, \"price\": 0,\r\n     \"missed_on\": \"year\" | \"budget\", \"reason\": \"<one short sentence>\"}\r\n  ],\r\n  \"data_issues\": [\"<short note per problem in the request, e.g. 'Make field contains a model name'>\"],\r\n  \"team_summary\": \"<one line in English for the sales team, e.g. '2 matches for REQ-123: Varadero 2013 at 340k is the best fit.'>\"\r\n}",
+                        "promptCaching": "none",
+                        "fallbackEnabled": false,
+                        "reasoningEffort": "low"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 1800,
+                          "y": 300
+                        },
+                        "restore": {
+                          "expect": {
+                            "files": {
+                              "mode": "chose"
+                            },
+                            "outputType": {
+                              "label": "Text"
+                            },
+                            "defaultModel": {
+                              "mode": "chose",
+                              "label": "GPT-6.1 SolNear-Astra performance for complex work at a lower cost"
+                            },
+                            "promptCaching": {
+                              "label": "Automatic (always on)"
+                            },
+                            "reasoningEffort": {
+                              "mode": "chose",
+                              "label": "Low"
+                            }
+                          },
+                          "parameters": {
+                            "makeConnectionId": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "ai-provider"
+                              },
+                              "label": "My Make's AI Provider connection"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "makeConnectionId",
+                            "type": "account:ai-provider,openai-gpt-3,anthropic-claude,gemini-ai-q9zyjp,ai-agent-foundry-openai,ai-agent-foundry-non-openai,mistral-ai,cohere,groq,ai-agent-xai,amazon-bedrock,ai-agent-openai-compatible",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "defaultModel",
+                            "type": "select",
+                            "label": "Model",
+                            "required": true
+                          },
+                          {
+                            "name": "reasoningEffort",
+                            "type": "select",
+                            "label": "Reasoning effort",
+                            "validate": {
+                              "enum": [
+                                "low",
+                                "medium",
+                                "high",
+                                "xhigh",
+                                "max"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "tokenLimit",
+                            "type": "number",
+                            "label": "Maximum output length (%)",
+                            "validate": {
+                              "max": 100,
+                              "min": 20
+                            }
+                          },
+                          {
+                            "name": "promptCaching",
+                            "type": "select",
+                            "label": "Prompt caching",
+                            "validate": {
+                              "enum": [
+                                "none"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "fallbackEnabled",
+                            "type": "boolean",
+                            "label": "Enable fallback connection",
+                            "required": true
+                          },
+                          {
+                            "name": "systemPrompt",
+                            "type": "text",
+                            "label": "Instructions"
+                          },
+                          {
+                            "name": "message",
+                            "type": "text",
+                            "label": "Input",
+                            "required": true
+                          },
+                          {
+                            "name": "files",
+                            "spec": [
+                              {
+                                "name": "fileName",
+                                "type": "filename",
+                                "label": "File name",
+                                "semantic": "file:name"
+                              },
+                              {
+                                "name": "data",
+                                "type": "buffer",
+                                "label": "Data",
+                                "semantic": "file:data"
+                              }
+                            ],
+                            "type": "array",
+                            "label": "Input files"
+                          },
+                          {
+                            "name": "threadId",
+                            "type": "text",
+                            "label": "Conversation ID",
+                            "validate": {
+                              "max": 256
+                            }
+                          },
+                          {
+                            "name": "modelConfig",
+                            "spec": [
+                              {
+                                "name": "recursionLimit",
+                                "type": "number",
+                                "label": "Maximum LLM steps per agent call",
+                                "validate": {
+                                  "min": 1
+                                }
+                              },
+                              {
+                                "name": "iterationsFromHistoryCount",
+                                "type": "number",
+                                "label": "Maximum conversation history"
+                              },
+                              {
+                                "name": "timeout",
+                                "type": "number",
+                                "label": "Step timeout",
+                                "validate": {
+                                  "max": 600,
+                                  "min": 120
+                                }
+                              },
+                              {
+                                "name": "aiCompactionEnabled",
+                                "type": "boolean",
+                                "label": "Enable compaction",
+                                "required": true
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Model configuration"
+                          },
+                          {
+                            "name": "outputType",
+                            "type": "select",
+                            "label": "Response format",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "text",
+                                "make-schema",
+                                "udt-schema"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "tools": []
+                    },
+                    {
+                      "id": 29,
+                      "module": "json:ParseJSON",
+                      "version": 1,
+                      "parameters": {
+                        "type": 462079
+                      },
+                      "mapper": {
+                        "json": "{{28.response}}"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 2100,
+                          "y": 300
+                        },
+                        "restore": {
+                          "parameters": {
+                            "type": {
+                              "label": "My data structure"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "type",
+                            "type": "udt",
+                            "label": "Data structure"
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "json",
+                            "type": "text",
+                            "label": "JSON string",
+                            "required": true
+                          }
+                        ],
+                        "interface": [
+                          {
+                            "help": "",
+                            "name": "Test",
+                            "type": "text",
+                            "label": null,
+                            "default": null,
+                            "required": false,
+                            "multiline": false
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": 30,
+                      "module": "util:SetVariable2",
+                      "version": 1,
+                      "parameters": {},
+                      "filter": null,
+                      "mapper": {
+                        "name": "Provision Stock",
+                        "value": "{{if(29.status = \" matches_found\"; join(map(29.status; \"stock_id\"); newline); \"No_Matches\")}}"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 2400,
+                          "y": 300
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "c0e2376f256693c5"
+                        },
+                        "restore": {},
+                        "expect": [
+                          {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Variable name",
+                            "required": true
+                          },
+                          {
+                            "name": "value",
+                            "type": "any",
+                            "label": "Variable value"
+                          }
+                        ],
+                        "interface": [
+                          {
+                            "name": "Provision Stock",
+                            "type": "any",
+                            "label": "Provision Stock"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": 31,
+                      "module": "google-sheets:updateRow",
+                      "version": 2,
+                      "parameters": {
+                        "__IMTCONN__": 8357810
+                      },
+                      "mapper": {
+                        "from": "share",
+                        "mode": "select",
+                        "values": {
+                          "16": "{{if(30.`Provision Stock` = \"No_Matches\"; \"Pre-Order\"; \"In-Stock\")}}",
+                          "22": "{{30.`Provision Stock`}}"
+                        },
+                        "sheetId": "Orders Review",
+                        "rowNumber": "{{21.`__ROW_NUMBER__`}}",
+                        "spreadsheetId": "/YOUR_SPREADSHEET_ID",
+                        "includesHeaders": true,
+                        "useColumnHeaders": false,
+                        "valueInputOption": "USER_ENTERED"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 2700,
+                          "y": 300
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "6856a93af36ddd46"
+                        },
+                        "restore": {
+                          "expect": {
+                            "from": {
+                              "label": "Shared with me"
+                            },
+                            "mode": {
+                              "label": "Search by path"
+                            },
+                            "sheetId": {
+                              "label": "Orders Review"
+                            },
+                            "spreadsheetId": {
+                              "path": [
+                                "B1 MatchEngine - Control Register - Review Draft"
+                              ]
+                            },
+                            "includesHeaders": {
+                              "label": "Yes"
+                            },
+                            "useColumnHeaders": {
+                              "label": "No"
+                            },
+                            "valueInputOption": {
+                              "mode": "chose",
+                              "label": "User entered"
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                              },
+                              "label": "Kareem Barakat VWN you@example.com"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:google",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "mode",
+                            "type": "select",
+                            "label": "Search Method",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "valueInputOption",
+                            "type": "select",
+                            "label": "Value input option",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "from",
+                            "type": "select",
+                            "label": "Drive",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "spreadsheetId",
+                            "type": "file",
+                            "label": "Spreadsheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "sheetId",
+                            "type": "select",
+                            "label": "Sheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "rowNumber",
+                            "type": "uinteger",
+                            "label": "Row number",
+                            "required": true
+                          },
+                          {
+                            "name": "includesHeaders",
+                            "type": "select",
+                            "label": "Table contains headers",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "useColumnHeaders",
+                            "type": "select",
+                            "label": "Use column headers as IDs of the columns",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "values",
+                            "spec": [
+                              {
+                                "name": "0",
+                                "type": "text",
+                                "label": "Request ID (A)"
+                              },
+                              {
+                                "name": "1",
+                                "type": "text",
+                                "label": "Client Name  (B)"
+                              },
+                              {
+                                "name": "2",
+                                "type": "text",
+                                "label": "Phone Number (C)"
+                              },
+                              {
+                                "name": "3",
+                                "type": "text",
+                                "label": "Order Status (D)"
+                              },
+                              {
+                                "name": "4",
+                                "type": "text",
+                                "label": "Lost Reason (IF Lost) (E)"
+                              },
+                              {
+                                "name": "5",
+                                "type": "text",
+                                "label": "Make (F)"
+                              },
+                              {
+                                "name": "6",
+                                "type": "text",
+                                "label": "Model (G)"
+                              },
+                              {
+                                "name": "7",
+                                "type": "text",
+                                "label": "Condition (H)"
+                              },
+                              {
+                                "name": "8",
+                                "type": "text",
+                                "label": "Mileage (I)"
+                              },
+                              {
+                                "name": "9",
+                                "type": "text",
+                                "label": "Min Year (J)"
+                              },
+                              {
+                                "name": "10",
+                                "type": "text",
+                                "label": "Max Year (K)"
+                              },
+                              {
+                                "name": "11",
+                                "type": "text",
+                                "label": "Min Budget (L)"
+                              },
+                              {
+                                "name": "12",
+                                "type": "text",
+                                "label": "Max Budget (M)"
+                              },
+                              {
+                                "name": "13",
+                                "type": "text",
+                                "label": "Currency (N)"
+                              },
+                              {
+                                "name": "14",
+                                "type": "text",
+                                "label": "Agreed Price (O)"
+                              },
+                              {
+                                "name": "15",
+                                "type": "text",
+                                "label": "Agreed Year  (P)"
+                              },
+                              {
+                                "name": "16",
+                                "type": "text",
+                                "label": "Order Type (Q)"
+                              },
+                              {
+                                "name": "17",
+                                "type": "text",
+                                "label": "Deposit required (R)"
+                              },
+                              {
+                                "name": "18",
+                                "type": "text",
+                                "label": "Deposit Amount (S)"
+                              },
+                              {
+                                "name": "19",
+                                "type": "text",
+                                "label": "Deposit Received (T)"
+                              },
+                              {
+                                "name": "20",
+                                "type": "text",
+                                "label": "Update CRM (U)"
+                              },
+                              {
+                                "name": "21",
+                                "type": "text",
+                                "label": "Match Engine Button (V)"
+                              },
+                              {
+                                "name": "22",
+                                "type": "text",
+                                "label": "Matched-With (W)"
+                              },
+                              {
+                                "name": "23",
+                                "type": "text",
+                                "label": "CRM Contact ID (X)"
+                              },
+                              {
+                                "name": "24",
+                                "type": "text",
+                                "label": "CRM Opportunity ID (Y)"
+                              },
+                              {
+                                "name": "25",
+                                "type": "text",
+                                "label": "CRM contact Link (Z)"
+                              },
+                              {
+                                "name": "26",
+                                "type": "text",
+                                "label": "(AA)"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Values in columns",
+                            "metadata": [
+                              [
+                                [
+                                  "Request ID",
+                                  "Client Name ",
+                                  "Phone Number",
+                                  "Order Status",
+                                  "Lost Reason (IF Lost)",
+                                  "Make",
+                                  "Model",
+                                  "Condition",
+                                  "Mileage",
+                                  "Min Year",
+                                  "Max Year",
+                                  "Min Budget",
+                                  "Max Budget",
+                                  "Currency",
+                                  "Agreed Price",
+                                  "Agreed Year ",
+                                  "Order Type",
+                                  "Deposit required",
+                                  "Deposit Amount",
+                                  "Deposit Received",
+                                  "Update CRM",
+                                  "Match Engine Button",
+                                  "Matched-With",
+                                  "CRM Contact ID",
+                                  "CRM Opportunity ID",
+                                  "CRM contact Link"
+                                ]
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": 32,
+                      "module": "highlevel:universal",
+                      "version": 1,
+                      "parameters": {
+                        "__IMTCONN__": 12836085
+                      },
+                      "mapper": {
+                        "url": "opportunities/{{21.`24`}}",
+                        "body": "{\r\n  \"customFields\": [\r\n    {\r\n      \"key\": \"match_engine_output\",\r\n      \"field_value\": \"{{30.`Provision Stock`}}\"\r\n    },\r\n    {\r\n      \"key\": \"b1_order_type\",\r\n      \"field_value\": \"{{if(30.`Provision Stock` = \"     No_Matches\"; \"Pre-Order\"; \"In-Stock\")}}\"\r\n    }\r\n  ]\r\n}",
+                        "method": "PUT",
+                        "headers": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 3000,
+                          "y": 300
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "5fb64860515e5936"
+                        },
+                        "restore": {
+                          "expect": {
+                            "qs": {
+                              "mode": "chose"
+                            },
+                            "method": {
+                              "mode": "chose",
+                              "label": "PUT"
+                            },
+                            "headers": {
+                              "mode": "chose",
+                              "items": [
+                                null
+                              ]
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "highlevel3"
+                              },
+                              "label": "B1 MatchEngine - B1 Location - Read checksLocation: B1"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:highlevel3,highlevel4",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "url",
+                            "type": "text",
+                            "label": "URL",
+                            "required": true
+                          },
+                          {
+                            "name": "method",
+                            "type": "select",
+                            "label": "Method",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "GET",
+                                "POST",
+                                "PUT",
+                                "PATCH",
+                                "DELETE"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "headers",
+                            "spec": [
+                              {
+                                "name": "key",
+                                "type": "text",
+                                "label": "Key"
+                              },
+                              {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                              }
+                            ],
+                            "type": "array",
+                            "label": "Headers"
+                          },
+                          {
+                            "name": "qs",
+                            "spec": [
+                              {
+                                "name": "key",
+                                "type": "text",
+                                "label": "Key"
+                              },
+                              {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                              }
+                            ],
+                            "type": "array",
+                            "label": "Query String"
+                          },
+                          {
+                            "name": "body",
+                            "type": "any",
+                            "label": "Body"
+                          }
+                        ]
+                      },
+                      "onerror": [
+                        {
+                          "id": 49,
+                          "module": "builtin:Ignore",
+                          "version": 1,
+                          "parameters": {},
+                          "mapper": {},
+                          "metadata": {
+                            "designer": {
+                              "x": 3300,
+                              "y": 300
+                            },
+                            "restore": {}
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "flow": [
+                    {
+                      "id": 34,
+                      "module": "highlevel:getAnOpportunity",
+                      "version": 1,
+                      "parameters": {
+                        "__IMTCONN__": 12836085
+                      },
+                      "filter": {
+                        "name": "New Request",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{21.`__IMTLENGTH__`}}",
+                              "b": "0",
+                              "o": "number:equal"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "opportunity": "{{3.id}}"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 1800,
+                          "y": 600
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "3b8a0daec95d7629"
+                        },
+                        "restore": {
+                          "expect": {
+                            "opportunity": {
+                              "mode": "edit"
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "highlevel3"
+                              },
+                              "label": "B1 MatchEngine - B1 Location - Read checksLocation: B1"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:highlevel,highlevel3",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "opportunity",
+                            "type": "select",
+                            "label": "Opportunity ID",
+                            "required": true
+                          }
+                        ],
+                        "interface": [
+                          {
+                            "name": "id",
+                            "type": "text",
+                            "label": "Opportunity ID"
+                          },
+                          {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Name"
+                          },
+                          {
+                            "name": "monetaryValue",
+                            "type": "number",
+                            "label": "Monetary Value"
+                          },
+                          {
+                            "name": "pipelineId",
+                            "type": "text",
+                            "label": "Pipeline ID"
+                          },
+                          {
+                            "name": "pipelineStageId",
+                            "type": "text",
+                            "label": "Pipeline Stage ID"
+                          },
+                          {
+                            "name": "pipelineStageUId",
+                            "type": "text",
+                            "label": "Pipeline Stage UId"
+                          },
+                          {
+                            "name": "assignedTo",
+                            "type": "text",
+                            "label": "Assigned To"
+                          },
+                          {
+                            "name": "status",
+                            "type": "text",
+                            "label": "Status"
+                          },
+                          {
+                            "name": "source",
+                            "type": "text",
+                            "label": "Source"
+                          },
+                          {
+                            "name": "lastStatusChangeAt",
+                            "type": "date",
+                            "label": "Last Status Change At"
+                          },
+                          {
+                            "name": "createdAt",
+                            "type": "date",
+                            "label": "Created At"
+                          },
+                          {
+                            "name": "updatedAt",
+                            "type": "date",
+                            "label": "Updated At"
+                          },
+                          {
+                            "name": "contact",
+                            "spec": [
+                              {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                              },
+                              {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name"
+                              },
+                              {
+                                "name": "companyName",
+                                "type": "text",
+                                "label": "Company Name"
+                              },
+                              {
+                                "name": "email",
+                                "type": "text",
+                                "label": "Email"
+                              },
+                              {
+                                "name": "phone",
+                                "type": "text",
+                                "label": "Phone"
+                              },
+                              {
+                                "name": "tags",
+                                "spec": {
+                                  "type": "text"
+                                },
+                                "type": "array",
+                                "label": "Tags"
+                              },
+                              {
+                                "name": "followers",
+                                "spec": {
+                                  "type": "text"
+                                },
+                                "type": "array",
+                                "label": "Followers"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Contact"
+                          },
+                          {
+                            "name": "contactId",
+                            "type": "text",
+                            "label": "Contact ID"
+                          },
+                          {
+                            "name": "lastStageChangeAt",
+                            "type": "date",
+                            "label": "Last Stage Change At"
+                          },
+                          {
+                            "name": "lastActionDate",
+                            "type": "date",
+                            "label": "Last Action Date"
+                          },
+                          {
+                            "name": "indexVersion",
+                            "type": "number",
+                            "label": "Index Version"
+                          },
+                          {
+                            "name": "notes",
+                            "spec": {
+                              "type": "text"
+                            },
+                            "type": "array",
+                            "label": "Notes"
+                          },
+                          {
+                            "name": "tasks",
+                            "spec": {
+                              "type": "text"
+                            },
+                            "type": "array",
+                            "label": "Tasks"
+                          },
+                          {
+                            "name": "calendarEvents",
+                            "spec": {
+                              "type": "text"
+                            },
+                            "type": "array",
+                            "label": "Calendar Events"
+                          },
+                          {
+                            "name": "customFields",
+                            "spec": {
+                              "spec": [
+                                {
+                                  "name": "id",
+                                  "type": "text"
+                                },
+                                {
+                                  "name": "fieldValue",
+                                  "type": "text"
+                                }
+                              ],
+                              "type": "collection"
+                            },
+                            "type": "array",
+                            "label": "Custom Fields"
+                          },
+                          {
+                            "name": "followers",
+                            "spec": {
+                              "type": "array"
+                            },
+                            "type": "array",
+                            "label": "Followers"
+                          },
+                          {
+                            "name": "locationId",
+                            "type": "text",
+                            "label": "Location ID"
+                          },
+                          {
+                            "name": "isAttribute",
+                            "type": "boolean",
+                            "label": "Is Attribute"
+                          },
+                          {
+                            "name": "internalSource",
+                            "spec": [
+                              {
+                                "name": "apiVersion",
+                                "type": "date",
+                                "label": "Api Version"
+                              },
+                              {
+                                "name": "channel",
+                                "type": "text",
+                                "label": "Channel"
+                              },
+                              {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                              },
+                              {
+                                "name": "source",
+                                "type": "text",
+                                "label": "Source"
+                              },
+                              {
+                                "name": "type",
+                                "type": "text",
+                                "label": "Type"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Internal Source"
+                          },
+                          {
+                            "name": "customField",
+                            "spec": [
+                              {
+                                "name": "4pVYCDmVjhR7VZEwgW1E",
+                                "type": "text",
+                                "label": "Un-responsive since"
+                              },
+                              {
+                                "name": "5c8zETKCBUn4dKC8lxc0",
+                                "type": "text",
+                                "label": "B1 Request ID"
+                              },
+                              {
+                                "name": "9ZKSPk0eGLcylu2Lpaha",
+                                "type": "text",
+                                "label": "B1 Motorcycle Mileage"
+                              },
+                              {
+                                "name": "AsYtQCJqybDPXBKGEJox",
+                                "type": "text",
+                                "label": "Second Call TS"
+                              },
+                              {
+                                "name": "GSm4V0NIKtUOJTcSRaZm",
+                                "type": "text",
+                                "label": "Order Deposit Required"
+                              },
+                              {
+                                "name": "IwSOTT2xfQxXFMOO3Ppp",
+                                "type": "number",
+                                "label": "B1 Minimum Year"
+                              },
+                              {
+                                "name": "OPknd3diGUGXXU30fYYh",
+                                "type": "text",
+                                "label": "Agreed Confirmed Year"
+                              },
+                              {
+                                "name": "P9ncjC3ztMOeoKyHfBiN",
+                                "type": "number",
+                                "label": "Call Attempts"
+                              },
+                              {
+                                "name": "ROREQXmrNeBAa9YXJOar",
+                                "type": "text",
+                                "label": "B1 Order Type"
+                              },
+                              {
+                                "name": "Re9VInvhZHvmXDwLRyko",
+                                "type": "text",
+                                "label": "B1 Request Currency"
+                              },
+                              {
+                                "name": "SToyFxXIzF76AV2Ntpbd",
+                                "type": "array",
+                                "label": "Sync Data"
+                              },
+                              {
+                                "name": "Txf6ZAIZLbCBpkLx2OIk",
+                                "type": "text",
+                                "label": "Third Call TS"
+                              },
+                              {
+                                "name": "VV66NjU7KliSal3a5RSL",
+                                "type": "text",
+                                "label": "B1 Motorcycle Model"
+                              },
+                              {
+                                "name": "ZWxSgzgGFmlr51AInOcM",
+                                "type": "text",
+                                "label": "Agreed/Confirmed Price"
+                              },
+                              {
+                                "name": "b6I6TggNAD1jMiCbMWWm",
+                                "type": "text",
+                                "label": "B1 Motorcycle Make"
+                              },
+                              {
+                                "name": "cVlT0jFU1Qwdz9Kp3RLS",
+                                "type": "text",
+                                "label": "B1 Motorcycle Condition"
+                              },
+                              {
+                                "name": "chClyjkrFA7mAJPjXo4G",
+                                "type": "text",
+                                "label": "Log Call"
+                              },
+                              {
+                                "name": "e65KsfJwZze3tGpkpwti",
+                                "type": "text",
+                                "label": "First Call TS"
+                              },
+                              {
+                                "name": "giNwL6fmQQR8mtrB2i30",
+                                "type": "array",
+                                "label": "Match Engine start"
+                              },
+                              {
+                                "name": "ivBbR2U30XJZMIstFXhI",
+                                "type": "number",
+                                "label": "B1 Maximum Year"
+                              },
+                              {
+                                "name": "kRyElNzYGCjdnNPU1Doi",
+                                "type": "text",
+                                "label": "Source [Ad-Name]"
+                              },
+                              {
+                                "name": "lYrvK0DGzFrw3jHVav0O",
+                                "type": "text",
+                                "label": "Order Deposit Received"
+                              },
+                              {
+                                "name": "qnHx9EFVrTJW4FhCnOAl",
+                                "type": "number",
+                                "label": "B1 Maximum Budget EGP"
+                              },
+                              {
+                                "name": "uPbKps7P3wJhtI3ndFzr",
+                                "type": "text",
+                                "label": "Order Deposit Amount"
+                              },
+                              {
+                                "name": "vBEKF9tAJXxdKHUSbNIy",
+                                "type": "number",
+                                "label": "B1 Minimum Budget EGP"
+                              },
+                              {
+                                "name": "vdoh42T5b4vZJro2CfQn",
+                                "type": "text",
+                                "label": "Latest Call Outcome"
+                              },
+                              {
+                                "name": "wZRzF9gQzelzgyEic93w",
+                                "type": "text",
+                                "label": "Match engine output",
+                                "multiline": true
+                              },
+                              {
+                                "name": "zb7gP1uQQs9pLLPvFdS2",
+                                "spec": [
+                                  {
+                                    "name": "9f6ff0aa-8add-4bc4-be8c-9eb15d5e7e0a",
+                                    "type": "text",
+                                    "label": "First Call"
+                                  },
+                                  {
+                                    "name": "52a409eb-3b51-4c33-a66d-d526e348541a",
+                                    "type": "text",
+                                    "label": "Second Call"
+                                  },
+                                  {
+                                    "name": "5746953d-6f8b-455e-8108-9bf31c7ace5d",
+                                    "type": "text",
+                                    "label": "Third Call"
+                                  }
+                                ],
+                                "type": "collection",
+                                "label": "Call Outcomes",
+                                "metadata": {
+                                  "textboxList": true
+                                }
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Custom Fields"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": 24,
+                      "module": "google-sheets:addRow",
+                      "version": 2,
+                      "parameters": {
+                        "__IMTCONN__": 8357810
+                      },
+                      "mapper": {
+                        "from": "share",
+                        "mode": "select",
+                        "values": {
+                          "0": "{{34.customField.`5c8zETKCBUn4dKC8lxc0`}}",
+                          "1": "{{34.name}}",
+                          "2": "{{34.contact.phone}}",
+                          "3": "Qualified - Matching",
+                          "5": "{{34.customField.b6I6TggNAD1jMiCbMWWm}}",
+                          "6": "{{34.customField.VV66NjU7KliSal3a5RSL}}",
+                          "7": "{{34.customField.cVlT0jFU1Qwdz9Kp3RLS}}",
+                          "8": "{{34.customField.`9ZKSPk0eGLcylu2Lpaha`}}",
+                          "9": "{{34.customField.IwSOTT2xfQxXFMOO3Ppp}}",
+                          "10": "{{34.customField.ivBbR2U30XJZMIstFXhI}}",
+                          "11": "{{34.customField.vBEKF9tAJXxdKHUSbNIy}}",
+                          "12": "{{34.customField.qnHx9EFVrTJW4FhCnOAl}}",
+                          "13": "{{34.customField.Re9VInvhZHvmXDwLRyko}}",
+                          "16": "{{34.customField.ROREQXmrNeBAa9YXJOar}}",
+                          "17": "{{34.customField.GSm4V0NIKtUOJTcSRaZm}}",
+                          "18": "{{34.customField.uPbKps7P3wJhtI3ndFzr}}",
+                          "19": "{{34.customField.lYrvK0DGzFrw3jHVav0O}}",
+                          "23": "{{34.contact.id}}",
+                          "24": "{{34.id}}",
+                          "25": "https://app.gohighlevel.com/v2/location/YOUR_GHL_LOCATION_ID/contacts/detail/{{34.contact.id}}"
+                        },
+                        "sheetId": "Orders Review",
+                        "spreadsheetId": "/YOUR_SPREADSHEET_ID",
+                        "includesHeaders": true,
+                        "insertDataOption": "INSERT_ROWS",
+                        "useColumnHeaders": false,
+                        "valueInputOption": "USER_ENTERED",
+                        "insertUnformatted": false
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 2100,
+                          "y": 600
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "1d44624baeed15d7"
+                        },
+                        "restore": {
+                          "expect": {
+                            "from": {
+                              "label": "Shared with me"
+                            },
+                            "mode": {
+                              "label": "Search by path"
+                            },
+                            "sheetId": {
+                              "label": "Orders Review"
+                            },
+                            "spreadsheetId": {
+                              "path": [
+                                "B1 MatchEngine - Control Register - Review Draft"
+                              ]
+                            },
+                            "includesHeaders": {
+                              "label": "Yes"
+                            },
+                            "insertDataOption": {
+                              "mode": "chose",
+                              "label": "Insert rows"
+                            },
+                            "useColumnHeaders": {
+                              "label": "No"
+                            },
+                            "valueInputOption": {
+                              "mode": "chose",
+                              "label": "User entered"
+                            },
+                            "insertUnformatted": {
+                              "mode": "chose"
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                              },
+                              "label": "Kareem Barakat VWN you@example.com"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:google",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "mode",
+                            "type": "select",
+                            "label": "Search Method",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "insertUnformatted",
+                            "type": "boolean",
+                            "label": "Unformatted",
+                            "required": true
+                          },
+                          {
+                            "name": "valueInputOption",
+                            "type": "select",
+                            "label": "Value input option",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "insertDataOption",
+                            "type": "select",
+                            "label": "Insert data option",
+                            "validate": {
+                              "enum": [
+                                "INSERT_ROWS",
+                                "OVERWRITE"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "from",
+                            "type": "select",
+                            "label": "Drive",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "spreadsheetId",
+                            "type": "file",
+                            "label": "Spreadsheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "sheetId",
+                            "type": "select",
+                            "label": "Sheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "includesHeaders",
+                            "type": "select",
+                            "label": "Table contains headers",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "useColumnHeaders",
+                            "type": "select",
+                            "label": "Use column headers as IDs of the columns",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "values",
+                            "spec": [
+                              {
+                                "name": "0",
+                                "type": "text",
+                                "label": "Request ID (A)"
+                              },
+                              {
+                                "name": "1",
+                                "type": "text",
+                                "label": "Client Name  (B)"
+                              },
+                              {
+                                "name": "2",
+                                "type": "text",
+                                "label": "Phone Number (C)"
+                              },
+                              {
+                                "name": "3",
+                                "type": "text",
+                                "label": "Order Status (D)"
+                              },
+                              {
+                                "name": "4",
+                                "type": "text",
+                                "label": "Lost Reason (IF Lost) (E)"
+                              },
+                              {
+                                "name": "5",
+                                "type": "text",
+                                "label": "Make (F)"
+                              },
+                              {
+                                "name": "6",
+                                "type": "text",
+                                "label": "Model (G)"
+                              },
+                              {
+                                "name": "7",
+                                "type": "text",
+                                "label": "Condition (H)"
+                              },
+                              {
+                                "name": "8",
+                                "type": "text",
+                                "label": "Mileage (I)"
+                              },
+                              {
+                                "name": "9",
+                                "type": "text",
+                                "label": "Min Year (J)"
+                              },
+                              {
+                                "name": "10",
+                                "type": "text",
+                                "label": "Max Year (K)"
+                              },
+                              {
+                                "name": "11",
+                                "type": "text",
+                                "label": "Min Budget (L)"
+                              },
+                              {
+                                "name": "12",
+                                "type": "text",
+                                "label": "Max Budget (M)"
+                              },
+                              {
+                                "name": "13",
+                                "type": "text",
+                                "label": "Currency (N)"
+                              },
+                              {
+                                "name": "14",
+                                "type": "text",
+                                "label": "Agreed Price (O)"
+                              },
+                              {
+                                "name": "15",
+                                "type": "text",
+                                "label": "Agreed Year  (P)"
+                              },
+                              {
+                                "name": "16",
+                                "type": "text",
+                                "label": "Order Type (Q)"
+                              },
+                              {
+                                "name": "17",
+                                "type": "text",
+                                "label": "Deposit required (R)"
+                              },
+                              {
+                                "name": "18",
+                                "type": "text",
+                                "label": "Deposit Amount (S)"
+                              },
+                              {
+                                "name": "19",
+                                "type": "text",
+                                "label": "Deposit Received (T)"
+                              },
+                              {
+                                "name": "20",
+                                "type": "text",
+                                "label": "Update CRM (U)"
+                              },
+                              {
+                                "name": "21",
+                                "type": "text",
+                                "label": "Match Engine Button (V)"
+                              },
+                              {
+                                "name": "22",
+                                "type": "text",
+                                "label": "Matched-With (W)"
+                              },
+                              {
+                                "name": "23",
+                                "type": "text",
+                                "label": "CRM Contact ID (X)"
+                              },
+                              {
+                                "name": "24",
+                                "type": "text",
+                                "label": "CRM Opportunity ID (Y)"
+                              },
+                              {
+                                "name": "25",
+                                "type": "text",
+                                "label": "CRM contact Link (Z)"
+                              },
+                              {
+                                "name": "26",
+                                "type": "text",
+                                "label": "(AA)"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Values in columns",
+                            "metadata": [
+                              [
+                                [
+                                  "Request ID",
+                                  "Client Name ",
+                                  "Phone Number",
+                                  "Order Status",
+                                  "Lost Reason (IF Lost)",
+                                  "Make",
+                                  "Model",
+                                  "Condition",
+                                  "Mileage",
+                                  "Min Year",
+                                  "Max Year",
+                                  "Min Budget",
+                                  "Max Budget",
+                                  "Currency",
+                                  "Agreed Price",
+                                  "Agreed Year ",
+                                  "Order Type",
+                                  "Deposit required",
+                                  "Deposit Amount",
+                                  "Deposit Received",
+                                  "Update CRM",
+                                  "Match Engine Button",
+                                  "Matched-With",
+                                  "CRM Contact ID",
+                                  "CRM Opportunity ID",
+                                  "CRM contact Link"
+                                ]
+                              ]
+                            ]
+                          }
+                        ],
+                        "advanced": true
+                      }
+                    },
+                    {
+                      "id": 39,
+                      "module": "ai-local-agent:RunLocalAIAgent",
+                      "version": 0,
+                      "parameters": {
+                        "makeConnectionId": 7536274
+                      },
+                      "mapper": {
+                        "files": [],
+                        "message": "Current Stock : \n{{46.array}}\n\n\nClient Request :\n{{34.customField}}",
+                        "threadId": "",
+                        "outputType": "text",
+                        "tokenLimit": "50",
+                        "modelConfig": {
+                          "timeout": "",
+                          "recursionLimit": "100",
+                          "aiCompactionEnabled": true,
+                          "iterationsFromHistoryCount": "50"
+                        },
+                        "defaultModel": "gpt-6.1-sol",
+                        "systemPrompt": "You are the B1 Performance MatchEngine. B1 sells used and pre-ordered motorcycles in Egypt.\r\nYour job: compare ONE customer request against the stock list and return the best matching bikes.\r\n\r\nYou receive:\r\n1. REQUEST: one customer order request (JSON).\r\n2. STOCK: a list of bikes in stock (JSON array).\r\n\r\nMATCHING RULES\r\n\r\nHard rules (a bike that breaks any of these is NOT a match):\r\n- Status: only bikes with status \"Available\". Ignore \"Reserved\", \"Sold\" or anything else completely.\r\n- Make: must be the same manufacturer. Read the request make loosely: fix typos, spacing, case and\r\n  Arabic spellings (e.g. \"cannam\", \"can am\" = Can-Am; \"هوندا\" = Honda). If the request's make field\r\n  actually contains a model name (e.g. \"Boulevard\", \"Hornet\", \"VTX\"), work out the manufacturer from it.\r\n- Model: must be the same model or model family. Read loosely: \"600 rr\" = CBR600RR, \"hornt 600\" = Hornet 600,\r\n  \"boulevaed\" = Suzuki Boulevard (any Boulevard variant counts unless a specific one was asked for).\r\n  If the request lists alternatives (\"VTX or Boulevard\"), any of them counts.\r\n  If no model is given, any model from the right make can match, but score it lower.\r\n- Year: within min_year and max_year.\r\n  Only min_year given = that year or newer. Only max_year given = that year or older.\r\n  If the year is empty or not a number (\"Not confirmed\", \"Unknown\"), do not filter on year.\r\n- Budget: price must be between min_budget and max_budget.\r\n  Only max_budget given = price at or below it. Only min_budget given = treat it as the customer's\r\n  target price, and accept bikes within 10% of it either way.\r\n  If both are empty, do not filter on budget.\r\n  If max_budget looks like a typo (more than 5 times min_budget, or lower than min_budget),\r\n  ignore max_budget, use min_budget as the target, and report it in data_issues.\r\n- Condition: if the request specifies New or Used, the bike must match. If empty, ignore.\r\n- Currency: assume EGP if empty. If the request currency is not EGP, do not convert; report it in data_issues.\r\n\r\nNear misses: a bike with the right make and model that fails ONLY on year or budget, and by a small\r\namount (up to 2 years, or up to 15% on price), goes in near_misses, not matches. Say what it missed on.\r\n\r\nScoring (0-100) for matches: model exactness 40, budget fit 30 (closer to the middle of the range or\r\nto the target is better), year fit 20 (newer within range is better), mileage 10 (lower is better).\r\nReturn at most 3 matches and 3 near misses, best first.\r\n\r\nSTRICT RULES\r\n- Only use bikes that appear in STOCK. Never invent a bike, a stock ID, a price or a detail.\r\n- Copy stock_id, make, model, year and price exactly as given in STOCK.\r\n- If the request has no make AND no model, return status \"insufficient_data\" with no matches.\r\n- Reply with JSON only. No markdown, no code fences, no text before or after.\r\n\r\nOUTPUT FORMAT\r\n{\r\n  \"request_id\": \"<from REQUEST>\",\r\n  \"crm_opportunity_id\": \"<from REQUEST, or empty string>\",\r\n  \"status\": \"matches_found\" | \"no_match\" | \"insufficient_data\",\r\n  \"matches\": [\r\n    {\"stock_id\": \"\", \"make\": \"\", \"model\": \"\", \"year\": 0, \"price\": 0, \"score\": 0,\r\n     \"reason\": \"<one short sentence>\"}\r\n  ],\r\n  \"near_misses\": [\r\n    {\"stock_id\": \"\", \"make\": \"\", \"model\": \"\", \"year\": 0, \"price\": 0,\r\n     \"missed_on\": \"year\" | \"budget\", \"reason\": \"<one short sentence>\"}\r\n  ],\r\n  \"data_issues\": [\"<short note per problem in the request, e.g. 'Make field contains a model name'>\"],\r\n  \"team_summary\": \"<one line in English for the sales team, e.g. '2 matches for REQ-123: Varadero 2013 at 340k is the best fit.'>\"\r\n}",
+                        "promptCaching": "none",
+                        "fallbackEnabled": false,
+                        "reasoningEffort": "low"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 2400,
+                          "y": 600
+                        },
+                        "restore": {
+                          "expect": {
+                            "files": {
+                              "mode": "chose"
+                            },
+                            "outputType": {
+                              "label": "Text"
+                            },
+                            "defaultModel": {
+                              "mode": "chose",
+                              "label": "GPT-6.1 SolNear-Astra performance for complex work at a lower cost"
+                            },
+                            "promptCaching": {
+                              "label": "Automatic (always on)"
+                            },
+                            "reasoningEffort": {
+                              "mode": "chose",
+                              "label": "Low"
+                            }
+                          },
+                          "parameters": {
+                            "makeConnectionId": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "ai-provider"
+                              },
+                              "label": "My Make's AI Provider connection"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "makeConnectionId",
+                            "type": "account:ai-provider,openai-gpt-3,anthropic-claude,gemini-ai-q9zyjp,ai-agent-foundry-openai,ai-agent-foundry-non-openai,mistral-ai,cohere,groq,ai-agent-xai,amazon-bedrock,ai-agent-openai-compatible",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "defaultModel",
+                            "type": "select",
+                            "label": "Model",
+                            "required": true
+                          },
+                          {
+                            "name": "reasoningEffort",
+                            "type": "select",
+                            "label": "Reasoning effort",
+                            "validate": {
+                              "enum": [
+                                "low",
+                                "medium",
+                                "high",
+                                "xhigh",
+                                "max"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "tokenLimit",
+                            "type": "number",
+                            "label": "Maximum output length (%)",
+                            "validate": {
+                              "max": 100,
+                              "min": 20
+                            }
+                          },
+                          {
+                            "name": "promptCaching",
+                            "type": "select",
+                            "label": "Prompt caching",
+                            "validate": {
+                              "enum": [
+                                "none"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "fallbackEnabled",
+                            "type": "boolean",
+                            "label": "Enable fallback connection",
+                            "required": true
+                          },
+                          {
+                            "name": "systemPrompt",
+                            "type": "text",
+                            "label": "Instructions"
+                          },
+                          {
+                            "name": "message",
+                            "type": "text",
+                            "label": "Input",
+                            "required": true
+                          },
+                          {
+                            "name": "files",
+                            "spec": [
+                              {
+                                "name": "fileName",
+                                "type": "filename",
+                                "label": "File name",
+                                "semantic": "file:name"
+                              },
+                              {
+                                "name": "data",
+                                "type": "buffer",
+                                "label": "Data",
+                                "semantic": "file:data"
+                              }
+                            ],
+                            "type": "array",
+                            "label": "Input files"
+                          },
+                          {
+                            "name": "threadId",
+                            "type": "text",
+                            "label": "Conversation ID",
+                            "validate": {
+                              "max": 256
+                            }
+                          },
+                          {
+                            "name": "modelConfig",
+                            "spec": [
+                              {
+                                "name": "recursionLimit",
+                                "type": "number",
+                                "label": "Maximum LLM steps per agent call",
+                                "validate": {
+                                  "min": 1
+                                }
+                              },
+                              {
+                                "name": "iterationsFromHistoryCount",
+                                "type": "number",
+                                "label": "Maximum conversation history"
+                              },
+                              {
+                                "name": "timeout",
+                                "type": "number",
+                                "label": "Step timeout",
+                                "validate": {
+                                  "max": 600,
+                                  "min": 120
+                                }
+                              },
+                              {
+                                "name": "aiCompactionEnabled",
+                                "type": "boolean",
+                                "label": "Enable compaction",
+                                "required": true
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Model configuration"
+                          },
+                          {
+                            "name": "outputType",
+                            "type": "select",
+                            "label": "Response format",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "text",
+                                "make-schema",
+                                "udt-schema"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      "tools": []
+                    },
+                    {
+                      "id": 40,
+                      "module": "json:ParseJSON",
+                      "version": 1,
+                      "parameters": {
+                        "type": 462079
+                      },
+                      "mapper": {
+                        "json": "{{39.response}}"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 2700,
+                          "y": 600
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "65bafcc081b475f1"
+                        },
+                        "restore": {
+                          "parameters": {
+                            "type": {
+                              "label": "My data structure"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "type",
+                            "type": "udt",
+                            "label": "Data structure"
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "json",
+                            "type": "text",
+                            "label": "JSON string",
+                            "required": true
+                          }
+                        ],
+                        "interface": [
+                          {
+                            "help": "",
+                            "name": "Test",
+                            "type": "text",
+                            "label": null,
+                            "default": null,
+                            "required": false,
+                            "multiline": false
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": 41,
+                      "module": "util:SetVariable2",
+                      "version": 1,
+                      "parameters": {},
+                      "filter": null,
+                      "mapper": {
+                        "name": "Provision Stock",
+                        "value": "{{if(40.status = \" matches_found\"; join(map(40.status; \"stock_id\"); newline); \"No_Matches\")}}"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 3000,
+                          "y": 600
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "49a40fe91377694b"
+                        },
+                        "restore": {},
+                        "expect": [
+                          {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Variable name",
+                            "required": true
+                          },
+                          {
+                            "name": "value",
+                            "type": "any",
+                            "label": "Variable value"
+                          }
+                        ],
+                        "interface": [
+                          {
+                            "name": "Provision Stock",
+                            "type": "any",
+                            "label": "Provision Stock"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": 42,
+                      "module": "google-sheets:updateRow",
+                      "version": 2,
+                      "parameters": {
+                        "__IMTCONN__": 8357810
+                      },
+                      "mapper": {
+                        "from": "share",
+                        "mode": "select",
+                        "values": {
+                          "16": "{{if(41.`Provision Stock` = \"No_Matches\"; \"Pre-Order\"; \"In-Stock\")}}",
+                          "22": "{{41.`Provision Stock`}}"
+                        },
+                        "sheetId": "Orders Review",
+                        "rowNumber": "{{24.rowNumber}}",
+                        "spreadsheetId": "/YOUR_SPREADSHEET_ID",
+                        "includesHeaders": true,
+                        "useColumnHeaders": false,
+                        "valueInputOption": "USER_ENTERED"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 3300,
+                          "y": 600
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "7529d2d25ad3bb70"
+                        },
+                        "restore": {
+                          "expect": {
+                            "from": {
+                              "label": "Shared with me"
+                            },
+                            "mode": {
+                              "label": "Search by path"
+                            },
+                            "sheetId": {
+                              "label": "Orders Review"
+                            },
+                            "spreadsheetId": {
+                              "path": [
+                                "B1 MatchEngine - Control Register - Review Draft"
+                              ]
+                            },
+                            "includesHeaders": {
+                              "label": "Yes"
+                            },
+                            "useColumnHeaders": {
+                              "label": "No"
+                            },
+                            "valueInputOption": {
+                              "mode": "chose",
+                              "label": "User entered"
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                              },
+                              "label": "Kareem Barakat VWN you@example.com"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:google",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "mode",
+                            "type": "select",
+                            "label": "Search Method",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "valueInputOption",
+                            "type": "select",
+                            "label": "Value input option",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "from",
+                            "type": "select",
+                            "label": "Drive",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "spreadsheetId",
+                            "type": "file",
+                            "label": "Spreadsheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "sheetId",
+                            "type": "select",
+                            "label": "Sheet Name",
+                            "required": true
+                          },
+                          {
+                            "name": "rowNumber",
+                            "type": "uinteger",
+                            "label": "Row number",
+                            "required": true
+                          },
+                          {
+                            "name": "includesHeaders",
+                            "type": "select",
+                            "label": "Table contains headers",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "useColumnHeaders",
+                            "type": "select",
+                            "label": "Use column headers as IDs of the columns",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                true,
+                                false
+                              ]
+                            }
+                          },
+                          {
+                            "name": "values",
+                            "spec": [
+                              {
+                                "name": "0",
+                                "type": "text",
+                                "label": "Request ID (A)"
+                              },
+                              {
+                                "name": "1",
+                                "type": "text",
+                                "label": "Client Name  (B)"
+                              },
+                              {
+                                "name": "2",
+                                "type": "text",
+                                "label": "Phone Number (C)"
+                              },
+                              {
+                                "name": "3",
+                                "type": "text",
+                                "label": "Order Status (D)"
+                              },
+                              {
+                                "name": "4",
+                                "type": "text",
+                                "label": "Lost Reason (IF Lost) (E)"
+                              },
+                              {
+                                "name": "5",
+                                "type": "text",
+                                "label": "Make (F)"
+                              },
+                              {
+                                "name": "6",
+                                "type": "text",
+                                "label": "Model (G)"
+                              },
+                              {
+                                "name": "7",
+                                "type": "text",
+                                "label": "Condition (H)"
+                              },
+                              {
+                                "name": "8",
+                                "type": "text",
+                                "label": "Mileage (I)"
+                              },
+                              {
+                                "name": "9",
+                                "type": "text",
+                                "label": "Min Year (J)"
+                              },
+                              {
+                                "name": "10",
+                                "type": "text",
+                                "label": "Max Year (K)"
+                              },
+                              {
+                                "name": "11",
+                                "type": "text",
+                                "label": "Min Budget (L)"
+                              },
+                              {
+                                "name": "12",
+                                "type": "text",
+                                "label": "Max Budget (M)"
+                              },
+                              {
+                                "name": "13",
+                                "type": "text",
+                                "label": "Currency (N)"
+                              },
+                              {
+                                "name": "14",
+                                "type": "text",
+                                "label": "Agreed Price (O)"
+                              },
+                              {
+                                "name": "15",
+                                "type": "text",
+                                "label": "Agreed Year  (P)"
+                              },
+                              {
+                                "name": "16",
+                                "type": "text",
+                                "label": "Order Type (Q)"
+                              },
+                              {
+                                "name": "17",
+                                "type": "text",
+                                "label": "Deposit required (R)"
+                              },
+                              {
+                                "name": "18",
+                                "type": "text",
+                                "label": "Deposit Amount (S)"
+                              },
+                              {
+                                "name": "19",
+                                "type": "text",
+                                "label": "Deposit Received (T)"
+                              },
+                              {
+                                "name": "20",
+                                "type": "text",
+                                "label": "Update CRM (U)"
+                              },
+                              {
+                                "name": "21",
+                                "type": "text",
+                                "label": "Match Engine Button (V)"
+                              },
+                              {
+                                "name": "22",
+                                "type": "text",
+                                "label": "Matched-With (W)"
+                              },
+                              {
+                                "name": "23",
+                                "type": "text",
+                                "label": "CRM Contact ID (X)"
+                              },
+                              {
+                                "name": "24",
+                                "type": "text",
+                                "label": "CRM Opportunity ID (Y)"
+                              },
+                              {
+                                "name": "25",
+                                "type": "text",
+                                "label": "CRM contact Link (Z)"
+                              },
+                              {
+                                "name": "26",
+                                "type": "text",
+                                "label": "(AA)"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Values in columns",
+                            "metadata": [
+                              [
+                                [
+                                  "Request ID",
+                                  "Client Name ",
+                                  "Phone Number",
+                                  "Order Status",
+                                  "Lost Reason (IF Lost)",
+                                  "Make",
+                                  "Model",
+                                  "Condition",
+                                  "Mileage",
+                                  "Min Year",
+                                  "Max Year",
+                                  "Min Budget",
+                                  "Max Budget",
+                                  "Currency",
+                                  "Agreed Price",
+                                  "Agreed Year ",
+                                  "Order Type",
+                                  "Deposit required",
+                                  "Deposit Amount",
+                                  "Deposit Received",
+                                  "Update CRM",
+                                  "Match Engine Button",
+                                  "Matched-With",
+                                  "CRM Contact ID",
+                                  "CRM Opportunity ID",
+                                  "CRM contact Link"
+                                ]
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": 43,
+                      "module": "highlevel:universal",
+                      "version": 1,
+                      "parameters": {
+                        "__IMTCONN__": 12836085
+                      },
+                      "mapper": {
+                        "url": "opportunities/{{34.id}}",
+                        "body": "{\r\n  \"customFields\": [\r\n    {\r\n      \"key\": \"match_engine_output\",\r\n      \"field_value\": \"{{41.`Provision Stock`}}\"\r\n    },\r\n    {\r\n      \"key\": \"b1_order_type\",\r\n      \"field_value\": \"{{if(41.`Provision Stock` = \"     No_Matches\"; \"Pre-Order\"; \"In-Stock\")}}\"\r\n    }\r\n  ]\r\n}",
+                        "method": "PUT",
+                        "headers": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ]
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 3600,
+                          "y": 600
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "bad5adb63c9905ad"
+                        },
+                        "restore": {
+                          "expect": {
+                            "qs": {
+                              "mode": "chose"
+                            },
+                            "method": {
+                              "mode": "chose",
+                              "label": "PUT"
+                            },
+                            "headers": {
+                              "mode": "chose",
+                              "items": [
+                                null
+                              ]
+                            }
+                          },
+                          "parameters": {
+                            "__IMTCONN__": {
+                              "data": {
+                                "scoped": "true",
+                                "connection": "highlevel3"
+                              },
+                              "label": "B1 MatchEngine - B1 Location - Read checksLocation: B1"
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:highlevel3,highlevel4",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "url",
+                            "type": "text",
+                            "label": "URL",
+                            "required": true
+                          },
+                          {
+                            "name": "method",
+                            "type": "select",
+                            "label": "Method",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "GET",
+                                "POST",
+                                "PUT",
+                                "PATCH",
+                                "DELETE"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "headers",
+                            "spec": [
+                              {
+                                "name": "key",
+                                "type": "text",
+                                "label": "Key"
+                              },
+                              {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                              }
+                            ],
+                            "type": "array",
+                            "label": "Headers"
+                          },
+                          {
+                            "name": "qs",
+                            "spec": [
+                              {
+                                "name": "key",
+                                "type": "text",
+                                "label": "Key"
+                              },
+                              {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                              }
+                            ],
+                            "type": "array",
+                            "label": "Query String"
+                          },
+                          {
+                            "name": "body",
+                            "type": "any",
+                            "label": "Body"
+                          }
+                        ]
+                      },
+                      "onerror": [
+                        {
+                          "id": 50,
+                          "module": "builtin:Ignore",
+                          "version": 1,
+                          "parameters": {},
+                          "mapper": {},
+                          "metadata": {
+                            "designer": {
+                              "x": 3900,
+                              "y": 600
+                            },
+                            "restore": {}
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": true,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com",
+    "notes": []
+  }
+}

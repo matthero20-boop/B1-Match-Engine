@@ -1,0 +1,5 @@
+# Raw exports from Make hold real sheet/CRM IDs: run scripts/sanitize.py, commit the output only.
+*.raw.json
+raw/
+.DS_Store
+scripts/sanitize.local.json
